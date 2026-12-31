@@ -1,0 +1,64 @@
+{
+  "title": "Flowchart",
+  "tabHint": "Tab: child · Enter: sibling · F2: rename · right-click: more",
+  "empty": "The canvas is empty. Click \"Add child\" above to start your mind map.",
+  "newNode": "New node",
+  "addChild": "Add child node",
+  "relayout": "Re-arrange layout",
+  "addSibling": "Add sibling node",
+  "collapse": "Collapse children",
+  "expand": "Expand children",
+  "addParent": "Insert parent node",
+  "rename": "Rename",
+  "deleteSelected": "Delete selected",
+  "clearAll": "Clear canvas",
+  "kind": "Type",
+  "noType": "No type",
+  "setKind": "Set node type",
+  "module": "Module",
+  "case": "Case",
+  "step": "Step",
+  "resultPass": "Mark as passed",
+  "resultFail": "Mark as failed",
+  "resultBlocked": "Mark as blocked",
+  "clearResult": "Clear result",
+  "moreActions": "More actions",
+  "nodeLabelPlaceholder": "Node label",
+  "list": {
+    "searchPlaceholder": "Search flowcharts by name...",
+    "new": "New flowchart",
+    "loaded": "{{count}} flowchart(s)",
+    "loading": "Loading...",
+    "empty": "No flowcharts yet. Create one to get started.",
+    "noResults": "No flowcharts match your search.",
+    "columns": {
+      "name": "Name",
+      "updatedAt": "Updated",
+      "actions": "Actions"
+    },
+    "edit": "Edit",
+    "delete": "Delete",
+    "deleteDescription": "Are you sure you want to delete flowchart \"{{name}}\"? This action cannot be undone."
+  },
+  "create": {
+    "title": "New flowchart",
+    "namePlaceholder": "Flowchart name",
+    "cancel": "Cancel",
+    "submit": "Create"
+  },
+  "editor": {
+    "back": "Back to flowchart list",
+    "backToList": "Back to list",
+    "loading": "Loading flowchart...",
+    "notFound": "This flowchart does not exist or has been deleted.",
+    "saving": "Saving...",
+    "saved": "All changes saved"
+  },
+  "toast": {
+    "created": "Flowchart \"{{name}}\" created.",
+    "createFailed": "Failed to create flowchart.",
+    "deleted": "Flowchart deleted.",
+    "deleteFailed": "Failed to delete flowchart.",
+    "saveFailed": "Failed to save changes."
+  }
+}

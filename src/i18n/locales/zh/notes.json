@@ -1,0 +1,76 @@
+{
+  "title": "笔记",
+  "description": "集中查看最近一个月浏览、编辑和收藏的笔记。",
+  "tabs": {
+    "viewed": "最近浏览",
+    "edited": "最近编辑",
+    "favorites": "我的收藏"
+  },
+  "loaded": "已加载 {{count}} 项",
+  "empty": "暂无符合条件的笔记。",
+  "filters": {
+    "source": "来源",
+    "allSources": "全部来源",
+    "sources": {
+      "personal": "个人空间",
+      "team": "团队空间"
+    },
+    "type": "类型",
+    "allTypes": "全部类型",
+    "types": {
+      "note": "笔记",
+      "doc": "文档",
+      "checklist": "清单"
+    },
+    "sortOrder": "排序方向",
+    "newest": "最新在前",
+    "oldest": "最早在前",
+    "timeLabels": {
+      "viewed": "浏览时间",
+      "edited": "编辑时间",
+      "favorites": "收藏时间"
+    },
+    "reset": "重置筛选"
+  },
+  "groups": {
+    "week1": "最近 7 天",
+    "week2": "8-14 天前",
+    "week3": "15-21 天前",
+    "week4": "22-30 天前",
+    "older": "更早"
+  },
+  "columns": {
+    "title": "标题",
+    "type": "文档类型",
+    "location": "位置",
+    "viewedAt": "最近浏览",
+    "editedAt": "最近编辑",
+    "favoritedAt": "收藏时间",
+    "actions": "操作"
+  },
+  "locations": {
+    "linux": "Linux",
+    "personal": "Personal",
+    "workspace": "工作空间"
+  },
+  "actions": {
+    "create": "新建",
+    "open": "打开笔记",
+    "favorite": "收藏",
+    "unfavorite": "取消收藏",
+    "favoritedToast": "已收藏「{{title}}」",
+    "unfavoritedToast": "已取消收藏「{{title}}」"
+  },
+  "create": {
+    "title": "新建笔记",
+    "back": "返回",
+    "untitled": "未命名笔记"
+  },
+  "editor": {
+    "loading": "正在加载笔记…",
+    "notFound": "未找到该笔记，它可能已被删除。",
+    "save": "保存",
+    "saving": "保存中…",
+    "saved": "已保存"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "title": "Theme Settings",
+  "description": "Adjust the appearance and layout to suit your preferences.",
+  "reset": "Reset",
+  "resetAll": "Reset all settings to default values",
+  "sections": {
+    "theme": "Theme",
+    "sidebar": "Sidebar",
+    "layout": "Layout",
+    "direction": "Direction",
+    "language": "Language"
+  },
+  "theme": {
+    "system": "System",
+    "light": "Light",
+    "dark": "Dark",
+    "ariaLabel": "Select theme preference",
+    "description": "Choose between system preference, light mode, or dark mode"
+  },
+  "sidebar": {
+    "inset": "Inset",
+    "floating": "Floating",
+    "sidebar": "Sidebar",
+    "ariaLabel": "Select sidebar style",
+    "description": "Choose between inset, floating, or standard sidebar layout"
+  },
+  "layout": {
+    "default": "Default",
+    "compact": "Compact",
+    "fullLayout": "Full layout",
+    "ariaLabel": "Select layout style",
+    "description": "Choose between default expanded, compact icon-only, or full layout mode"
+  },
+  "direction": {
+    "ltr": "Left to Right",
+    "rtl": "Right to Left",
+    "ariaLabel": "Select site direction",
+    "description": "Choose between left-to-right or right-to-left site direction"
+  },
+  "language": {
+    "zh": "中文",
+    "en": "English",
+    "ariaLabel": "Select language",
+    "description": "Choose the display language for the app"
+  },
+  "resetButtons": {
+    "theme": "Reset theme preference to default",
+    "sidebar": "Reset sidebar style to default",
+    "layout": "Reset layout options to default",
+    "direction": "Reset text direction to default",
+    "language": "Reset language to default"
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "title": "Notes",
+  "description": "Browse notes viewed, edited or favorited during the last month.",
+  "tabs": {
+    "viewed": "Recently Viewed",
+    "edited": "Recently Edited",
+    "favorites": "My Favorites"
+  },
+  "loaded": "{{count}} items loaded",
+  "empty": "No notes match the current filters.",
+  "filters": {
+    "source": "Source",
+    "allSources": "All Sources",
+    "sources": {
+      "personal": "Personal Space",
+      "team": "Team Space"
+    },
+    "type": "Type",
+    "allTypes": "All Types",
+    "types": {
+      "note": "Note",
+      "doc": "Document",
+      "checklist": "Checklist"
+    },
+    "sortOrder": "Sort Order",
+    "newest": "Newest First",
+    "oldest": "Oldest First",
+    "timeLabels": {
+      "viewed": "Viewed At",
+      "edited": "Edited At",
+      "favorites": "Favorited At"
+    },
+    "reset": "Reset Filters"
+  },
+  "groups": {
+    "week1": "Last 7 days",
+    "week2": "8-14 days ago",
+    "week3": "15-21 days ago",
+    "week4": "22-30 days ago",
+    "older": "Older"
+  },
+  "columns": {
+    "title": "Title",
+    "type": "Document Type",
+    "location": "Location",
+    "viewedAt": "Last Viewed",
+    "editedAt": "Last Edited",
+    "favoritedAt": "Favorited At",
+    "actions": "Actions"
+  },
+  "locations": {
+    "linux": "Linux",
+    "personal": "Personal",
+    "workspace": "Workspace"
+  },
+  "actions": {
+    "create": "New",
+    "open": "Open note",
+    "favorite": "Favorite",
+    "unfavorite": "Remove from favorites",
+    "favoritedToast": "Added \"{{title}}\" to favorites",
+    "unfavoritedToast": "Removed \"{{title}}\" from favorites"
+  },
+  "create": {
+    "title": "New Note",
+    "back": "Back",
+    "untitled": "Untitled note"
+  },
+  "editor": {
+    "loading": "Loading note…",
+    "notFound": "Note not found. It may have been deleted.",
+    "save": "Save",
+    "saving": "Saving…",
+    "saved": "Saved"
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "tabs": {
+    "all": "全部待办",
+    "weeklyTodo": "本周待办",
+    "weeklyDone": "本周工作",
+    "archived": "已归档"
+  },
+  "create": "新建",
+  "table": {
+    "searchPlaceholder": "按标题或 ID 搜索...",
+    "empty": "暂无结果。",
+    "selectAll": "全选",
+    "selectRow": "选择行",
+    "columns": {
+      "title": "标题",
+      "priority": "优先级",
+      "status": "状态",
+      "dueDate": "截止时间"
+    },
+    "filters": {
+      "status": "状态",
+      "priority": "优先级"
+    }
+  },
+  "status": {
+    "toSchedule": "待排期",
+    "scheduled": "已排期",
+    "inProgress": "处理中",
+    "done": "已完成",
+    "archived": "已归档"
+  },
+  "priority": {
+    "low": "不紧急不重要",
+    "medium": "不紧急但重要",
+    "high": "紧急不重要",
+    "critical": "紧急且重要"
+  },
+  "label": {
+    "bug": "缺陷",
+    "feature": "功能",
+    "documentation": "文档"
+  },
+  "rowActions": {
+    "openMenu": "打开菜单",
+    "edit": "编辑",
+    "copy": "复制",
+    "favorite": "收藏",
+    "label": "标签",
+    "archive": "归档",
+    "delete": "删除"
+  },
+  "bulkActions": {
+    "updateStatus": "更新状态",
+    "updatePriority": "更新优先级",
+    "exportTasks": "导出任务",
+    "deleteSelected": "删除所选任务",
+    "toast": {
+      "error": "错误",
+      "statusLoading": "正在更新状态...",
+      "statusSuccess_other": "已将 {{count}} 个任务的状态更新为「{{status}}」。",
+      "priorityLoading": "正在更新优先级...",
+      "prioritySuccess_other": "已将 {{count}} 个任务的优先级更新为「{{priority}}」。",
+      "exportLoading": "正在导出任务...",
+      "exportSuccess_other": "已导出 {{count}} 个任务到 CSV。"
+    }
+  },
+  "importDialog": {
+    "title": "导入任务",
+    "description": "从 CSV 文件快速导入任务。",
+    "file": "文件",
+    "close": "关闭",
+    "import": "导入",
+    "importedMessage": "您已导入以下文件：",
+    "validation": {
+      "fileRequired": "请上传文件。",
+      "csvOnly": "请上传 CSV 格式的文件。"
+    }
+  },
+  "multiDeleteDialog": {
+    "title_other": "删除 {{count}} 个任务",
+    "description": "确定要删除所选任务吗？\n此操作无法撤销。",
+    "confirmLabel": "输入 \"DELETE\" 以确认：",
+    "confirmPlaceholder": "输入 \"DELETE\" 以确认。",
+    "warningTitle": "警告！",
+    "warningDescription": "请谨慎操作，此操作无法回滚。",
+    "cancel": "取消",
+    "delete": "删除",
+    "wrongWordToast": "请输入 \"DELETE\" 以确认。",
+    "toast": {
+      "loading": "正在删除任务...",
+      "success_other": "已删除 {{count}} 个任务",
+      "error": "错误"
+    }
+  },
+  "deleteDialog": {
+    "title": "删除此任务：{{id}} ？",
+    "description": "您即将删除 ID 为 <1>{{id}}</1> 的任务。<3 />此操作无法撤销。",
+    "confirm": "删除",
+    "deleted": "任务已删除。",
+    "deleteFailed": "删除任务失败。"
+  },
+  "toast": {
+    "created": "任务已创建。",
+    "updated": "任务已更新。",
+    "createFailed": "创建任务失败。",
+    "updateFailed": "更新任务失败。"
+  },
+  "dialog": {
+    "createTitle": "创建任务",
+    "updateTitle": "更新任务",
+    "createDescription": "填写必要信息以添加新任务。完成后点击保存。",
+    "updateDescription": "填写必要信息以更新任务。完成后点击保存。",
+    "title": "标题",
+    "titlePlaceholder": "输入标题",
+    "status": "状态",
+    "statusPlaceholder": "选择下拉选项",
+    "label": "标签",
+    "priority": "优先级",
+    "close": "关闭",
+    "save": "保存更改",
+    "noWorkspace": "保存任务前，请先在侧边栏选择或创建工作区。",
+    "validation": {
+      "titleRequired": "标题为必填项。",
+      "statusRequired": "请选择一个状态。",
+      "labelRequired": "请选择一个标签。",
+      "priorityRequired": "请选择一个优先级。",
+      "dueDateRequired": "请选择截止日期。"
+    },
+    "dueDate": "截止日期"
+  }
+}

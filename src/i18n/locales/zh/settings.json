@@ -1,0 +1,142 @@
+{
+  "pageTitle": "设置",
+  "pageDesc": "管理您的账户设置并配置邮件偏好。",
+  "sidebar": {
+    "account": "账户",
+    "changePassword": "修改密码",
+    "devices": "登录设备",
+    "appearance": "外观",
+    "notifications": "通知",
+    "display": "显示",
+    "placeholder": "主题"
+  },
+  "account": {
+    "title": "账户",
+    "desc": "更新您的账户设置。设定您偏好的语言和时区。",
+    "changePassword": {
+      "title": "修改密码",
+      "desc": "修改登录密码，修改后其他设备上的登录将失效。",
+      "oldPasswordLabel": "当前密码",
+      "oldPasswordPlaceholder": "请输入当前密码",
+      "oldPasswordEmpty": "请输入当前密码。",
+      "newPasswordLabel": "新密码",
+      "newPasswordPlaceholder": "请输入新密码",
+      "newPasswordDesc": "新密码长度至少为 8 个字符。",
+      "newPasswordEmpty": "请输入新密码。",
+      "newPasswordTooShort": "新密码长度必须至少为 8 个字符。",
+      "confirmPasswordLabel": "确认新密码",
+      "confirmPasswordPlaceholder": "请再次输入新密码",
+      "confirmPasswordEmpty": "请确认新密码。",
+      "passwordMismatch": "两次输入的新密码不一致。",
+      "submit": "修改密码",
+      "toast": {
+        "success": "密码修改成功。",
+        "error": "密码修改失败，请检查当前密码。"
+      }
+    },
+    "account": "账号",
+    "accountPlaceholder": "您的账号",
+    "email": "邮箱",
+    "emailPlaceholder": "请输入邮箱地址",
+    "language": "语言",
+    "languagePlaceholder": "选择语言",
+    "searchLanguage": "搜索语言...",
+    "noLanguage": "未找到语言。",
+    "languages": {
+      "en": "英语",
+      "zh": "中文"
+    },
+    "updateAccount": "更新账户",
+    "displayName": "昵称",
+    "displayNamePlaceholder": "您的昵称",
+    "toast": {
+      "success": "账户信息已更新。",
+      "error": "账户更新失败，请检查输入信息。"
+    },
+    "schema": {
+      "accountRequired": "请输入您的账号。",
+      "accountMin": "账号至少需要 3 个字符。",
+      "accountMax": "账号不能超过 50 个字符。",
+      "displayNameMax": "昵称不能超过 50 个字符。",
+      "emailRequired": "请输入您的邮箱。",
+      "emailInvalid": "请输入有效的邮箱地址。",
+      "languageRequired": "请选择一种语言。"
+    }
+  },
+  "devices": {
+    "title": "登录设备",
+    "desc": "查看当前账号的登录设备，可将不认识的设备踢下线。",
+    "loading": "加载设备列表…",
+    "empty": "暂无登录设备记录。",
+    "userAgent": "User-Agent",
+    "ip": "登录 IP",
+    "loginAt": "登录时间",
+    "lastSeen": "最近活跃",
+    "current": "当前设备",
+    "revoke": "踢下线",
+    "revokeConfirmTitle": "确认踢下线该设备？",
+    "revokeConfirmDesc": "该设备将立即被强制退出登录，需要重新登录。",
+    "revokeSuccess": "已踢下线。",
+    "revokeError": "踢下线失败，请稍后重试。",
+    "loadError": "加载设备列表失败，请稍后重试。",
+    "cancel": "取消"
+  },
+  "appearance": {
+    "title": "外观",
+    "desc": "自定义应用的外观。在白天和夜间主题之间自动切换。",
+    "font": "字体",
+    "fontDesc": "设定仪表盘中将使用的字体。",
+    "theme": "主题",
+    "themeDesc": "选择仪表盘的主题。",
+    "light": "浅色",
+    "dark": "深色",
+    "fonts": {
+      "inter": "Inter",
+      "manrope": "Manrope",
+      "system": "系统"
+    },
+    "updatePreferences": "更新偏好设置"
+  },
+  "notifications": {
+    "title": "通知",
+    "desc": "配置您接收通知的方式。",
+    "notifyAbout": "通知我关于...",
+    "allNewMessages": "所有新消息",
+    "directMessages": "私信和提及",
+    "nothing": "无",
+    "emailNotifications": "邮件通知",
+    "communicationEmails": "通信邮件",
+    "communicationEmailsDesc": "接收关于您账户活动的邮件。",
+    "marketingEmails": "营销邮件",
+    "marketingEmailsDesc": "接收关于新产品、功能等的邮件。",
+    "socialEmails": "社交邮件",
+    "socialEmailsDesc": "接收关于好友请求、关注等的邮件。",
+    "securityEmails": "安全邮件",
+    "securityEmailsDesc": "接收关于您账户活动和安全的邮件。",
+    "useDifferentSettings": "为我的移动设备使用不同的设置",
+    "mobileSettingsLink": "移动设置",
+    "useDifferentSettingsDesc": "您可以在",
+    "useDifferentSettingsDescEnd": "中管理您的移动通知。",
+    "updateNotifications": "更新通知",
+    "schema": {
+      "typeRequired": "请选择一种通知类型。",
+      "atLeastOne": "您至少需要选择一项。"
+    }
+  },
+  "display": {
+    "title": "显示",
+    "desc": "开启或关闭项目以控制应用中显示的内容。",
+    "sidebar": "侧边栏",
+    "sidebarDesc": "选择要在侧边栏中显示的项目。",
+    "items": {
+      "recents": "最近",
+      "home": "主页",
+      "applications": "应用",
+      "desktop": "桌面",
+      "downloads": "下载",
+      "documents": "文档"
+    },
+    "updateDisplay": "更新显示",
+    "atLeastOne": "您至少需要选择一项。"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "title": "流程图",
+  "tabHint": "Tab 建子节点 · Enter 建同级 · F2 重命名 · 右键更多操作",
+  "empty": "画布为空。点击上方「新建子节点」开始绘制思维导图。",
+  "newNode": "新节点",
+  "addChild": "新建子节点",
+  "relayout": "重新排列",
+  "addSibling": "新建同级节点",
+  "collapse": "折叠子节点",
+  "expand": "展开子节点",
+  "addParent": "插入父节点",
+  "rename": "重命名",
+  "deleteSelected": "删除选中",
+  "clearAll": "清空画布",
+  "kind": "类型",
+  "noType": "无类型",
+  "setKind": "设置节点类型",
+  "module": "模块",
+  "case": "用例",
+  "step": "步骤",
+  "resultPass": "标记为通过",
+  "resultFail": "标记为失败",
+  "resultBlocked": "标记为阻塞",
+  "clearResult": "清除结果",
+  "moreActions": "更多操作",
+  "nodeLabelPlaceholder": "节点名称",
+  "list": {
+    "searchPlaceholder": "搜索流程图名称...",
+    "new": "新建流程图",
+    "loaded": "共 {{count}} 个流程图",
+    "loading": "加载中...",
+    "empty": "暂无流程图，点击右上角「新建流程图」开始绘制。",
+    "noResults": "未找到匹配的流程图。",
+    "columns": {
+      "name": "名称",
+      "updatedAt": "更新时间",
+      "actions": "操作"
+    },
+    "edit": "编辑",
+    "delete": "删除",
+    "deleteDescription": "确定要删除流程图「{{name}}」吗？此操作不可恢复。"
+  },
+  "create": {
+    "title": "新建流程图",
+    "namePlaceholder": "流程图名称",
+    "cancel": "取消",
+    "submit": "创建"
+  },
+  "editor": {
+    "back": "返回流程图列表",
+    "backToList": "返回列表",
+    "loading": "流程图加载中...",
+    "notFound": "流程图不存在或已被删除。",
+    "saving": "保存中...",
+    "saved": "已保存"
+  },
+  "toast": {
+    "created": "流程图「{{name}}」已创建。",
+    "createFailed": "创建流程图失败。",
+    "deleted": "流程图已删除。",
+    "deleteFailed": "删除流程图失败。",
+    "saveFailed": "保存失败。"
+  }
+}

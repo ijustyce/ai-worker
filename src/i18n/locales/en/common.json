@@ -1,0 +1,133 @@
+{
+  "search": {
+    "placeholder": "Search",
+    "noResults": "No results found.",
+    "clear": "Clear"
+  },
+  "command": {
+    "inputPlaceholder": "Type a command or search...",
+    "noResults": "No results found.",
+    "searchLabel": "Search",
+    "themeSection": "Theme"
+  },
+  "profileDropdown": {
+    "settings": "Settings",
+    "account": "Account",
+    "changePassword": "Change Password",
+    "devices": "Login Devices",
+    "signOut": "Sign out"
+  },
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "create": "Create",
+    "edit": "Edit",
+    "delete": "Delete",
+    "deleteAll": "Delete all",
+    "confirm": "Confirm",
+    "close": "Close",
+    "search": "Search",
+    "loading": "Loading...",
+    "submit": "Submit",
+    "reset": "Reset",
+    "update": "Update",
+    "apply": "Apply",
+    "selectNone": "Select none",
+    "selectAll": "Select all",
+    "select": "Select",
+    "selectedItems": "{{count}} selected",
+    "searchPlaceholder": "Filter by name, email, role...",
+    "clearFilters": "Clear filters",
+    "noResults": "No results found.",
+    "noTitle": "No Title"
+  },
+  "table": {
+    "noResults": "No results found.",
+    "noMatching": "No matching records.",
+    "columnPlaceholder": "Filter...",
+    "ofResults": "{{total}} result(s)"
+  },
+  "pagination": {
+    "ofPages": "of {{total}}",
+    "rowsPerPage": "Rows per page",
+    "goToFirstPage": "Go to first page",
+    "goToPreviousPage": "Go to previous page",
+    "goToNextPage": "Go to next page",
+    "goToLastPage": "Go to last page",
+    "goToPage": "Go to page {{page}}"
+  },
+  "datePicker": {
+    "placeholder": "Pick a date"
+  },
+  "longText": {
+    "showMore": "Show more",
+    "showLess": "Show less"
+  },
+  "themeSwitch": {
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System",
+    "toggle": "Toggle theme"
+  },
+  "signOut": {
+    "title": "Sign out",
+    "description": "Are you sure you want to sign out?",
+    "confirm": "Sign out",
+    "cancel": "Cancel"
+  },
+  "workspaceSwitcher": {
+    "label": "Workspaces",
+    "newWorkspace": "New workspace",
+    "empty": "No workspaces yet",
+    "placeholder": "Select a workspace",
+    "namePlaceholder": "Workspace name",
+    "moveUp": "Move up",
+    "moveDown": "Move down",
+    "deleteWorkspace": "Delete workspace",
+    "deleteDescription": "Are you sure you want to delete workspace {{name}}? This action cannot be undone."
+  },
+  "appTitle": {
+    "name": "Shadcn-Admin",
+    "subtitle": "Vite + ShadcnUI"
+  },
+  "toggleSidebar": "Toggle Sidebar",
+  "skipToMain": "Skip to Main",
+  "navUser": {
+    "signOut": "Sign out",
+    "theme": "Change theme",
+    "signOutTitle": "Sign out",
+    "signOutDescription": "Are you sure you want to sign out?",
+    "upgradeToPro": "Upgrade to Pro",
+    "account": "Account",
+    "notifications": "Notifications"
+  },
+  "confirmDialog": {
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "continue": "Continue"
+  },
+  "sponsor": {
+    "sponsored": "Sponsored",
+    "opensInNewTab": "(opens in a new tab)"
+  },
+  "topNav": {
+    "toggleNavigationMenu": "Toggle navigation menu"
+  },
+  "columnHeader": {
+    "asc": "Asc",
+    "desc": "Desc",
+    "hide": "Hide"
+  },
+  "viewOptions": {
+    "view": "View",
+    "toggleColumns": "Toggle columns"
+  },
+  "bulkActions": {
+    "clearSelection": "Clear selection",
+    "selected": "selected",
+    "toolbarLabel_one": "Bulk actions for {{count}} selected {{entityName}}",
+    "toolbarLabel_other": "Bulk actions for {{count}} selected {{entityName}}s",
+    "announcement_one": "{{count}} {{entityName}} selected. Bulk actions toolbar is available.",
+    "announcement_other": "{{count}} {{entityName}}s selected. Bulk actions toolbar is available."
+  }
+}

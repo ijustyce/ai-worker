@@ -1,0 +1,131 @@
+{
+  "search": {
+    "placeholder": "搜索",
+    "noResults": "未找到结果。",
+    "clear": "清除"
+  },
+  "command": {
+    "inputPlaceholder": "输入命令或搜索...",
+    "noResults": "未找到结果。",
+    "searchLabel": "搜索",
+    "themeSection": "主题"
+  },
+  "profileDropdown": {
+    "settings": "设置",
+    "account": "账户",
+    "changePassword": "修改密码",
+    "devices": "登录设备",
+    "signOut": "退出登录"
+  },
+  "common": {
+    "save": "保存",
+    "cancel": "取消",
+    "create": "创建",
+    "edit": "编辑",
+    "delete": "删除",
+    "deleteAll": "全部删除",
+    "confirm": "确认",
+    "close": "关闭",
+    "search": "搜索",
+    "loading": "加载中...",
+    "submit": "提交",
+    "reset": "重置",
+    "update": "更新",
+    "apply": "应用",
+    "selectNone": "取消选择",
+    "selectAll": "全选",
+    "select": "选择",
+    "selectedItems": "已选择 {{count}} 项",
+    "searchPlaceholder": "按名称、邮箱、角色筛选...",
+    "clearFilters": "清除筛选",
+    "noResults": "未找到结果。",
+    "noTitle": "无标题"
+  },
+  "table": {
+    "noResults": "未找到结果。",
+    "noMatching": "没有匹配的记录。",
+    "columnPlaceholder": "筛选...",
+    "ofResults": "共 {{total}} 条"
+  },
+  "pagination": {
+    "ofPages": "共 {{total}} 页",
+    "rowsPerPage": "每页行数",
+    "goToFirstPage": "转到第一页",
+    "goToPreviousPage": "转到上一页",
+    "goToNextPage": "转到下一页",
+    "goToLastPage": "转到最后一页",
+    "goToPage": "转到第 {{page}} 页"
+  },
+  "datePicker": {
+    "placeholder": "选择日期"
+  },
+  "longText": {
+    "showMore": "查看更多",
+    "showLess": "收起"
+  },
+  "themeSwitch": {
+    "light": "浅色",
+    "dark": "深色",
+    "system": "跟随系统",
+    "toggle": "切换主题"
+  },
+  "signOut": {
+    "title": "退出登录",
+    "description": "确定要退出登录吗？",
+    "confirm": "退出登录",
+    "cancel": "取消"
+  },
+  "workspaceSwitcher": {
+    "label": "工作区",
+    "newWorkspace": "新建工作区",
+    "empty": "暂无工作区",
+    "placeholder": "请选择工作区",
+    "namePlaceholder": "工作区名称",
+    "moveUp": "上移",
+    "moveDown": "下移",
+    "deleteWorkspace": "删除工作区",
+    "deleteDescription": "确定要删除工作区 {{name}} 吗？此操作不可恢复。"
+  },
+  "appTitle": {
+    "name": "Shadcn-Admin",
+    "subtitle": "Vite + ShadcnUI"
+  },
+  "toggleSidebar": "切换侧边栏",
+  "skipToMain": "跳到主要内容",
+  "navUser": {
+    "signOut": "退出登录",
+    "theme": "切换主题",
+    "signOutTitle": "退出登录",
+    "signOutDescription": "确定要退出登录吗？",
+    "upgradeToPro": "升级到专业版",
+    "account": "账户",
+    "notifications": "通知"
+  },
+  "confirmDialog": {
+    "cancel": "取消",
+    "confirm": "确认",
+    "continue": "继续"
+  },
+  "sponsor": {
+    "sponsored": "赞助",
+    "opensInNewTab": "（在新标签页中打开）"
+  },
+  "topNav": {
+    "toggleNavigationMenu": "切换导航菜单"
+  },
+  "columnHeader": {
+    "asc": "升序",
+    "desc": "降序",
+    "hide": "隐藏"
+  },
+  "viewOptions": {
+    "view": "视图",
+    "toggleColumns": "切换列"
+  },
+  "bulkActions": {
+    "clearSelection": "清除选择",
+    "selected": "已选",
+    "toolbarLabel_other": "针对已选择的 {{count}} 项 {{entityName}} 的批量操作",
+    "announcement_other": "已选择 {{count}} 项 {{entityName}}。批量操作工具栏可用。"
+  }
+}

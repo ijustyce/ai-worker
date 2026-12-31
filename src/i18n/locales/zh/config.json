@@ -1,0 +1,53 @@
+{
+  "title": "主题设置",
+  "description": "调整外观和布局以符合您的偏好。",
+  "reset": "重置",
+  "resetAll": "将所有设置恢复为默认值",
+  "sections": {
+    "theme": "主题",
+    "sidebar": "侧边栏",
+    "layout": "布局",
+    "direction": "方向",
+    "language": "语言"
+  },
+  "theme": {
+    "system": "跟随系统",
+    "light": "浅色",
+    "dark": "深色",
+    "ariaLabel": "选择主题偏好",
+    "description": "在跟随系统、浅色模式或深色模式之间选择"
+  },
+  "sidebar": {
+    "inset": "内嵌",
+    "floating": "悬浮",
+    "sidebar": "侧边栏",
+    "ariaLabel": "选择侧边栏样式",
+    "description": "在内嵌、悬浮或标准侧边栏布局之间选择"
+  },
+  "layout": {
+    "default": "默认",
+    "compact": "紧凑",
+    "fullLayout": "完整布局",
+    "ariaLabel": "选择布局样式",
+    "description": "在默认展开、仅图标紧凑模式或完整布局模式之间选择"
+  },
+  "direction": {
+    "ltr": "左到右",
+    "rtl": "右到左",
+    "ariaLabel": "选择站点方向",
+    "description": "在从左到右或从右到左的站点方向之间选择"
+  },
+  "language": {
+    "zh": "中文",
+    "en": "English",
+    "ariaLabel": "选择语言",
+    "description": "选择应用的显示语言"
+  },
+  "resetButtons": {
+    "theme": "将主题偏好恢复为默认值",
+    "sidebar": "将侧边栏样式恢复为默认值",
+    "layout": "将布局选项恢复为默认值",
+    "direction": "将文本方向恢复为默认值",
+    "language": "将语言恢复为默认值"
+  }
+}

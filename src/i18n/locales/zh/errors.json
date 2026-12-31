@@ -1,0 +1,25 @@
+{
+  "goBack": "返回上一页",
+  "backToHome": "返回首页",
+  "notFound": {
+    "title": "哎呀！页面未找到！",
+    "description": "您要找的页面似乎不存在，或可能已被移除。"
+  },
+  "forbidden": {
+    "title": "访问被拒绝",
+    "description": "您没有权限查看此资源。"
+  },
+  "unauthorized": {
+    "title": "未经授权的访问",
+    "description": "请使用相应的凭据登录以访问此资源。"
+  },
+  "maintenance": {
+    "title": "网站正在维护中！",
+    "description": "网站暂时无法访问。我们很快会恢复上线。",
+    "learnMore": "了解更多"
+  },
+  "internalServerError": {
+    "title": "哎呀！出错了 :')",
+    "description": "对于由此带来的不便，我们深表歉意。请稍后重试。"
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "tabs": {
+    "all": "All Tasks",
+    "weeklyTodo": "Weekly To-Do",
+    "weeklyDone": "Weekly Work",
+    "archived": "Archived"
+  },
+  "create": "Create",
+  "table": {
+    "searchPlaceholder": "Search by title or ID...",
+    "empty": "No results found.",
+    "selectAll": "Select all",
+    "selectRow": "Select row",
+    "columns": {
+      "title": "Title",
+      "priority": "Priority",
+      "status": "Status",
+      "dueDate": "Due Date"
+    },
+    "filters": {
+      "status": "Status",
+      "priority": "Priority"
+    }
+  },
+  "status": {
+    "toSchedule": "待排期",
+    "scheduled": "已排期",
+    "inProgress": "处理中",
+    "done": "已完成",
+    "archived": "已归档"
+  },
+  "priority": {
+    "low": "Low",
+    "medium": "Medium",
+    "high": "High",
+    "critical": "Critical"
+  },
+  "label": {
+    "bug": "Bug",
+    "feature": "Feature",
+    "documentation": "Documentation"
+  },
+  "rowActions": {
+    "openMenu": "Open menu",
+    "edit": "Edit",
+    "copy": "Copy",
+    "favorite": "Favorite",
+    "label": "Label",
+    "archive": "Archive",
+    "delete": "Delete"
+  },
+  "bulkActions": {
+    "updateStatus": "Update status",
+    "updatePriority": "Update priority",
+    "exportTasks": "Export tasks",
+    "deleteSelected": "Delete selected tasks",
+    "toast": {
+      "error": "Error",
+      "statusLoading": "Updating status...",
+      "statusSuccess_one": "Status updated to \"{{status}}\" for {{count}} task.",
+      "statusSuccess_other": "Status updated to \"{{status}}\" for {{count}} tasks.",
+      "priorityLoading": "Updating priority...",
+      "prioritySuccess_one": "Priority updated to \"{{priority}}\" for {{count}} task.",
+      "prioritySuccess_other": "Priority updated to \"{{priority}}\" for {{count}} tasks.",
+      "exportLoading": "Exporting tasks...",
+      "exportSuccess_one": "Exported {{count}} task to CSV.",
+      "exportSuccess_other": "Exported {{count}} tasks to CSV."
+    }
+  },
+  "importDialog": {
+    "title": "Import Tasks",
+    "description": "Import tasks quickly from a CSV file.",
+    "file": "File",
+    "close": "Close",
+    "import": "Import",
+    "importedMessage": "You have imported the following file:",
+    "validation": {
+      "fileRequired": "Please upload a file.",
+      "csvOnly": "Please upload csv format."
+    }
+  },
+  "multiDeleteDialog": {
+    "title_one": "Delete {{count}} task",
+    "title_other": "Delete {{count}} tasks",
+    "description": "Are you sure you want to delete the selected tasks?\nThis action cannot be undone.",
+    "confirmLabel": "Confirm by typing \"DELETE\":",
+    "confirmPlaceholder": "Type \"DELETE\" to confirm.",
+    "warningTitle": "Warning!",
+    "warningDescription": "Please be careful, this operation can not be rolled back.",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "wrongWordToast": "Please type \"DELETE\" to confirm.",
+    "toast": {
+      "loading": "Deleting tasks...",
+      "success_one": "Deleted {{count}} task",
+      "success_other": "Deleted {{count}} tasks",
+      "error": "Error"
+    }
+  },
+  "deleteDialog": {
+    "title": "Delete this task: {{id}} ?",
+    "description": "You are about to delete a task with the ID <1>{{id}}</1>.<3 />This action cannot be undone.",
+    "confirm": "Delete",
+    "deleted": "The task has been deleted.",
+    "deleteFailed": "Failed to delete task."
+  },
+  "toast": {
+    "created": "Task created.",
+    "updated": "Task updated.",
+    "createFailed": "Failed to create task.",
+    "updateFailed": "Failed to update task."
+  },
+  "dialog": {
+    "createTitle": "Create Task",
+    "updateTitle": "Update Task",
+    "createDescription": "Add a new task by providing necessary info. Click save when you're done.",
+    "updateDescription": "Update the task by providing necessary info. Click save when you're done.",
+    "title": "Title",
+    "titlePlaceholder": "Enter a title",
+    "status": "Status",
+    "statusPlaceholder": "Select dropdown",
+    "label": "Label",
+    "priority": "Priority",
+    "close": "Close",
+    "save": "Save changes",
+    "noWorkspace": "Select or create a workspace from the sidebar before saving tasks.",
+    "validation": {
+      "titleRequired": "Title is required.",
+      "statusRequired": "Please select a status.",
+      "labelRequired": "Please select a label.",
+      "priorityRequired": "Please choose a priority.",
+      "dueDateRequired": "Due date is required."
+    },
+    "dueDate": "Due Date"
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "pageTitle": "Settings",
+  "pageDesc": "Manage your account settings and set e-mail preferences.",
+  "sidebar": {
+    "account": "Account",
+    "changePassword": "Change Password",
+    "devices": "Login Devices",
+    "appearance": "Appearance",
+    "notifications": "Notifications",
+    "display": "Display",
+    "placeholder": "Theme"
+  },
+  "account": {
+    "title": "Account",
+    "desc": "Update your account settings. Set your preferred language and timezone.",
+    "changePassword": {
+      "title": "Change Password",
+      "desc": "Change your sign-in password. Sessions on other devices will be signed out.",
+      "oldPasswordLabel": "Current Password",
+      "oldPasswordPlaceholder": "Enter your current password",
+      "oldPasswordEmpty": "Please enter your current password.",
+      "newPasswordLabel": "New Password",
+      "newPasswordPlaceholder": "Enter your new password",
+      "newPasswordDesc": "The new password must be at least 8 characters long.",
+      "newPasswordEmpty": "Please enter a new password.",
+      "newPasswordTooShort": "New password must be at least 8 characters long.",
+      "confirmPasswordLabel": "Confirm New Password",
+      "confirmPasswordPlaceholder": "Re-enter your new password",
+      "confirmPasswordEmpty": "Please confirm your new password.",
+      "passwordMismatch": "New passwords don't match.",
+      "submit": "Change Password",
+      "toast": {
+        "success": "Password changed successfully.",
+        "error": "Failed to change password. Please check your current password."
+      }
+    },
+    "account": "Account",
+    "accountPlaceholder": "Your account",
+    "email": "Email",
+    "emailPlaceholder": "Enter your email address",
+    "language": "Language",
+    "languagePlaceholder": "Select language",
+    "searchLanguage": "Search language...",
+    "noLanguage": "No language found.",
+    "languages": {
+      "en": "English",
+      "zh": "Chinese"
+    },
+    "updateAccount": "Update account",
+    "toast": {
+      "success": "Account updated successfully.",
+      "error": "Failed to update account. Please check your information."
+    },
+    "displayName": "Nickname",
+    "displayNamePlaceholder": "Your nickname",
+    "schema": {
+      "accountRequired": "Please enter your account.",
+      "accountMin": "Account must be at least 3 characters.",
+      "accountMax": "Account must not be longer than 50 characters.",
+      "displayNameMax": "Nickname must not be longer than 50 characters.",
+      "emailRequired": "Please enter your email.",
+      "emailInvalid": "Please enter a valid email address.",
+      "languageRequired": "Please select a language."
+    }
+  },
+  "devices": {
+    "title": "Login Devices",
+    "desc": "View the devices signed in to your account and revoke unknown ones.",
+    "loading": "Loading devices...",
+    "empty": "No login devices yet.",
+    "userAgent": "User-Agent",
+    "ip": "Login IP",
+    "loginAt": "Login Time",
+    "lastSeen": "Last Active",
+    "current": "Current device",
+    "revoke": "Revoke",
+    "revokeConfirmTitle": "Revoke this device?",
+    "revokeConfirmDesc": "The device will be signed out immediately and must sign in again.",
+    "revokeSuccess": "Device revoked.",
+    "revokeError": "Failed to revoke device. Please try again.",
+    "loadError": "Failed to load devices. Please try again.",
+    "cancel": "Cancel"
+  },
+  "appearance": {
+    "title": "Appearance",
+    "desc": "Customize the appearance of the app. Automatically switch between day and night themes.",
+    "font": "Font",
+    "fontDesc": "Set the font you want to use in the dashboard.",
+    "theme": "Theme",
+    "themeDesc": "Select the theme for the dashboard.",
+    "light": "Light",
+    "dark": "Dark",
+    "fonts": {
+      "inter": "Inter",
+      "manrope": "Manrope",
+      "system": "System"
+    },
+    "updatePreferences": "Update preferences"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "desc": "Configure how you receive notifications.",
+    "notifyAbout": "Notify me about...",
+    "allNewMessages": "All new messages",
+    "directMessages": "Direct messages and mentions",
+    "nothing": "Nothing",
+    "emailNotifications": "Email Notifications",
+    "communicationEmails": "Communication emails",
+    "communicationEmailsDesc": "Receive emails about your account activity.",
+    "marketingEmails": "Marketing emails",
+    "marketingEmailsDesc": "Receive emails about new products, features, and more.",
+    "socialEmails": "Social emails",
+    "socialEmailsDesc": "Receive emails for friend requests, follows, and more.",
+    "securityEmails": "Security emails",
+    "securityEmailsDesc": "Receive emails about your account activity and security.",
+    "useDifferentSettings": "Use different settings for my mobile devices",
+    "mobileSettingsLink": "mobile settings",
+    "useDifferentSettingsDesc": "You can manage your mobile notifications in the ",
+    "useDifferentSettingsDescEnd": " page.",
+    "updateNotifications": "Update notifications",
+    "schema": {
+      "typeRequired": "Please select a notification type.",
+      "atLeastOne": "You have to select at least one item."
+    }
+  },
+  "display": {
+    "title": "Display",
+    "desc": "Turn items on or off to control what is displayed in the app.",
+    "sidebar": "Sidebar",
+    "sidebarDesc": "Select the items you want to display in the sidebar.",
+    "items": {
+      "recents": "Recents",
+      "home": "Home",
+      "applications": "Applications",
+      "desktop": "Desktop",
+      "downloads": "Downloads",
+      "documents": "Documents"
+    },
+    "updateDisplay": "Update display",
+    "atLeastOne": "You have to select at least one item."
+  }
+}
