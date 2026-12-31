@@ -133,9 +133,9 @@ export function WorkspaceSwitcher() {
             <DropdownMenuTrigger asChild>
               <SidebarMenuButton
                 size='lg'
-                className='data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground'
+                className='data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground dark:bg-slate-700'
               >
-                <div className='flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground'>
+                <div className='flex aspect-square size-8 items-center justify-center rounded-lg bg-slate-800 text-white'>
                   <Layers className='size-4' />
                 </div>
                 <span className='truncate font-semibold'>

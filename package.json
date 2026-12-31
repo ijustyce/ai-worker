@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "build:all": "pnpm run build && cd apps && CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go build -o ../xwzw .",
+    "build:all": "rm -rf apps/dist && pnpm run build && cd apps && CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go build -o ../xwzw .",
     "lint": "eslint .",
     "preview": "vite preview",
     "format:check": "prettier --check .",

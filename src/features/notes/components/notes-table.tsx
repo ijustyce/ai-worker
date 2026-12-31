@@ -83,7 +83,7 @@ export function NotesTable({
                           className='flex max-w-full items-center gap-2.5 text-start'
                           title={note.excerpt}
                         >
-                          <NotebookText className='size-4 shrink-0 text-blue-500' />
+                          <NotebookText className='size-4 shrink-0 text-blue-500 dark:text-slate-500' />
                           <span className='truncate font-medium group-hover/note:underline'>
                             {note.title}
                           </span>
@@ -93,7 +93,7 @@ export function NotesTable({
                         {t(`filters.types.${note.type}`)}
                       </TableCell>
                       <TableCell>
-                        <span className='inline-flex items-center gap-1.5 text-blue-600 dark:text-blue-400'>
+                        <span className='inline-flex items-center gap-1.5 text-blue-600 dark:text-slate-600'>
                           <BookOpen className='size-3.5' />
                           {t(`locations.${note.location}`)}
                         </span>

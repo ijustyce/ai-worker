@@ -109,6 +109,7 @@ export function Flowchart() {
           <Button
             type='button'
             size='sm'
+            variant='secondary'
             className='ms-auto h-9'
             onClick={() => setCreateOpen(true)}
           >
