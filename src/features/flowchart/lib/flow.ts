@@ -27,6 +27,12 @@ export const DEFAULT_EDGE_OPTIONS = {
   markerEnd: { type: MarkerType.ArrowClosed },
 }
 
+/**
+ * 默认视口缩放：等于从 React Flow 默认最大缩放（2）连续点击 4 次缩小按钮后的
+ * 缩放比例（每次缩小 ×5/6）。
+ */
+export const DEFAULT_VIEW_ZOOM = 2 * (5 / 6) ** 4
+
 /** Horizontal gap between tree levels (node width + breathing room). */
 export const H_GAP = 280
 /** Vertical gap between sibling leaves in the tidy layout. */

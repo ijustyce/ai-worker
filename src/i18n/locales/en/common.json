@@ -38,6 +38,8 @@
     "selectedItems": "{{count}} selected",
     "searchPlaceholder": "Filter by name, email, role...",
     "clearFilters": "Clear filters",
+    "moveUp": "Move up",
+    "moveDown": "Move down",
     "noResults": "No results found.",
     "noTitle": "No Title"
   },

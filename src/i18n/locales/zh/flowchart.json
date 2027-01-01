@@ -1,6 +1,6 @@
 {
   "title": "流程图",
-  "tabHint": "Tab 建子节点 · Enter 建同级 · F2 重命名 · 右键更多操作",
+  "tabHint": "Tab 建子节点 · Enter 建同级 · F2 重命名 · 编辑时 Shift+Enter 换行 · 右键更多操作",
   "empty": "画布为空。点击上方「新建子节点」开始绘制思维导图。",
   "newNode": "新节点",
   "addChild": "新建子节点",

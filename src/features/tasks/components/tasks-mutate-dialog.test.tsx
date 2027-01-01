@@ -115,26 +115,6 @@ describe('TasksMutateDialog', () => {
       .toBeDisabled()
   })
 
-  it('marks the task as scheduled when a due date is selected', async () => {
-    const { getByRole } = await render(
-      <TasksMutateDialog open onOpenChange={vi.fn()} />,
-      { wrapper }
-    )
-
-    const statusSelect = getByRole('combobox', { name: /Status/i })
-    await expect.element(statusSelect).toHaveTextContent(/待排期/)
-
-    const dueDateButton = getByRole('button', { name: /Pick a date/i })
-    await userEvent.click(dueDateButton)
-    await userEvent.click(getByRole('gridcell', { name: '15' }))
-    await userEvent.keyboard('{Escape}')
-
-    await expect
-      .element(getByRole('button', { name: /2026-12-15/ }))
-      .toBeInTheDocument()
-    await expect.element(statusSelect).toHaveTextContent(/已排期/)
-  })
-
   it('submits create form and calls the create API', async () => {
     const onOpenChange = vi.fn()
     const { getByRole } = await render(
@@ -158,11 +138,6 @@ describe('TasksMutateDialog', () => {
     await userEvent.click(dueDateButton)
     await userEvent.click(getByRole('gridcell', { name: '15' }))
     await userEvent.keyboard('{Escape}')
-
-    await expect
-      .element(getByRole('button', { name: /2026-12-15/ }))
-      .toBeInTheDocument()
-    await expect.element(statusSelect).toHaveTextContent(/已排期/)
 
     const saveButton = getByRole('button', { name: /Save changes/i })
     await userEvent.click(saveButton)

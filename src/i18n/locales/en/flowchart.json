@@ -1,6 +1,6 @@
 {
   "title": "Flowchart",
-  "tabHint": "Tab: child · Enter: sibling · F2: rename · right-click: more",
+  "tabHint": "Tab: child · Enter: sibling · F2: rename · Shift+Enter while editing: new line · right-click: more",
   "empty": "The canvas is empty. Click \"Add child\" above to start your mind map.",
   "newNode": "New node",
   "addChild": "Add child node",

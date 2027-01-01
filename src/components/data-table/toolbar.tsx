@@ -17,7 +17,13 @@ type DataTableToolbarProps<TData> = {
       label: string
       value: string
       icon?: React.ComponentType<{ className?: string }>
+      description?: string
     }[]
+    createLabel?: string
+    onCreate?: () => void
+    reorderFrom?: number
+    onReorder?: (from: number, to: number) => void
+    onDelete?: (index: number) => void
   }[]
   actions?: React.ReactNode
 }
@@ -66,6 +72,11 @@ export function DataTableToolbar<TData>({
                 column={column}
                 title={filter.title}
                 options={filter.options}
+                createLabel={filter.createLabel}
+                onCreate={filter.onCreate}
+                reorderFrom={filter.reorderFrom}
+                onReorder={filter.onReorder}
+                onDelete={filter.onDelete}
               />
             )
           })}

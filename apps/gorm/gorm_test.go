@@ -27,11 +27,11 @@ func TestOpenDriverDispatch(t *testing.T) {
 
 func TestConfigFromEnvDefaults(t *testing.T) {
 	cfg := ConfigFromEnv()
-	if cfg.Driver != DriverMySQL {
+	if cfg.Driver != DriverSQLite {
 		t.Fatalf("default driver = %q", cfg.Driver)
 	}
-	if !strings.Contains(cfg.DSN, "utf8mb4") {
-		t.Fatalf("mysql default dsn = %q", cfg.DSN)
+	if !strings.HasSuffix(cfg.DSN, ".db") {
+		t.Fatalf("sqlite default dsn = %q", cfg.DSN)
 	}
 	if got := defaultDSN(DriverSQLite); !strings.HasSuffix(got, ".db") {
 		t.Fatalf("sqlite default dsn = %q", got)

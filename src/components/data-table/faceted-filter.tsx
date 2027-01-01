@@ -1,7 +1,11 @@
 import * as React from 'react'
-import { CheckIcon, PlusCircledIcon } from '@radix-ui/react-icons'
+import {
+  ChevronDownIcon,
+  ChevronUpIcon,
+  Cross2Icon,
+  PlusCircledIcon,
+} from '@radix-ui/react-icons'
 import { type Column } from '@tanstack/react-table'
-import { cn } from '@/lib/utils'
 import { useTranslation } from '@/i18n'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -28,17 +32,34 @@ type DataTableFacetedFilterProps<TData, TValue> = {
     label: string
     value: string
     icon?: React.ComponentType<{ className?: string }>
+    description?: string
   }[]
+  /** 选项列表底部的「新建」入口；提供时在分割线下方渲染。 */
+  createLabel?: string
+  onCreate?: () => void
+  /** 从此下标开始的选项支持上移/下移排序。 */
+  reorderFrom?: number
+  /** 排序回调：from 与 to 交换（移动位置）。 */
+  onReorder?: (from: number, to: number) => void
+  /** 删除回调（悬停显示删除按钮）：参数为该选项下标。 */
+  onDelete?: (index: number) => void
 }
 
 export function DataTableFacetedFilter<TData, TValue>({
   column,
   title,
   options,
+  createLabel,
+  onCreate,
+  reorderFrom,
+  onReorder,
+  onDelete,
 }: DataTableFacetedFilterProps<TData, TValue>) {
   const { t } = useTranslation()
-  const facets = column?.getFacetedUniqueValues()
   const selectedValues = new Set(column?.getFilterValue() as string[])
+
+  const isReorderable = (index: number) =>
+    reorderFrom !== undefined && onReorder !== undefined && index >= reorderFrom
 
   return (
     <Popover>
@@ -89,11 +110,14 @@ export function DataTableFacetedFilter<TData, TValue>({
           <CommandList>
             <CommandEmpty>{t('table.noResults')}</CommandEmpty>
             <CommandGroup>
-              {options.map((option) => {
+              {options.map((option, index) => {
                 const isSelected = selectedValues.has(option.value)
+                const hasActions = isReorderable(index) || onDelete !== undefined
                 return (
                   <CommandItem
                     key={option.value}
+                    title={option.description}
+                    className={hasActions ? 'group/option' : undefined}
                     onSelect={() => {
                       if (isSelected) {
                         selectedValues.delete(option.value)
@@ -106,29 +130,71 @@ export function DataTableFacetedFilter<TData, TValue>({
                       )
                     }}
                   >
-                    <div
-                      className={cn(
-                        'flex size-4 items-center justify-center rounded-sm border border-primary',
-                        isSelected
-                          ? 'bg-primary text-primary-foreground'
-                          : 'opacity-50 [&_svg]:invisible'
-                      )}
-                    >
-                      <CheckIcon className={cn('h-4 w-4 text-background')} />
-                    </div>
                     {option.icon && (
                       <option.icon className='size-4 text-muted-foreground' />
                     )}
                     <span>{option.label}</span>
-                    {facets?.get(option.value) && (
-                      <span className='ms-auto flex h-4 w-4 items-center justify-center font-mono text-xs'>
-                        {facets.get(option.value)}
+                    {hasActions && (
+                      <span className='ms-auto hidden shrink-0 items-center gap-0.5 text-muted-foreground group-hover/option:flex'>
+                        {isReorderable(index) && (
+                          <>
+                            <button
+                              type='button'
+                              aria-label={t('common.moveUp')}
+                              disabled={index === reorderFrom}
+                              onClick={(e) => {
+                                e.stopPropagation()
+                                onReorder!(index, index - 1)
+                              }}
+                              onKeyDown={(e) => e.preventDefault()}
+                              className='rounded p-0.5 hover:bg-accent hover:text-foreground disabled:pointer-events-none disabled:opacity-30'
+                            >
+                              <ChevronUpIcon className='size-3.5' />
+                            </button>
+                            <button
+                              type='button'
+                              aria-label={t('common.moveDown')}
+                              disabled={index === options.length - 1}
+                              onClick={(e) => {
+                                e.stopPropagation()
+                                onReorder!(index, index + 1)
+                              }}
+                              onKeyDown={(e) => e.preventDefault()}
+                              className='rounded p-0.5 hover:bg-accent hover:text-foreground disabled:pointer-events-none disabled:opacity-30'
+                            >
+                              <ChevronDownIcon className='size-3.5' />
+                            </button>
+                          </>
+                        )}
+                        {onDelete && (
+                          <button
+                            type='button'
+                            aria-label={t('common.delete')}
+                            onClick={(e) => {
+                              e.stopPropagation()
+                              onDelete(index)
+                            }}
+                            onKeyDown={(e) => e.preventDefault()}
+                            className='rounded p-0.5 hover:bg-destructive/10 hover:text-destructive'
+                          >
+                            <Cross2Icon className='size-3.5' />
+                          </button>
+                        )}
                       </span>
                     )}
                   </CommandItem>
                 )
               })}
             </CommandGroup>
+            {createLabel && onCreate && (
+              <CommandGroup>
+                <CommandSeparator />
+                <CommandItem onSelect={onCreate} className='text-muted-foreground'>
+                  <PlusCircledIcon className='size-4' />
+                  <span>{createLabel}</span>
+                </CommandItem>
+              </CommandGroup>
+            )}
             {selectedValues.size > 0 && (
               <>
                 <CommandSeparator />

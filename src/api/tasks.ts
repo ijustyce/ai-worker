@@ -6,7 +6,7 @@ export type TaskDTO = {
   title: string
   status: string
   priority: string
-  dueDate: string | null
+  dueDate?: string | null
   createdAt: string
   updatedAt: string
 }

@@ -10,6 +10,7 @@ import (
 
 	"github.com/gin-gonic/gin"
 
+	"ai-notes/agent"
 	"ai-notes/blog"
 	"ai-notes/flow"
 	"ai-notes/note"
@@ -44,6 +45,7 @@ func main() {
 	flow.Handler(r.Group("/api/flow", auth))
 	note.Handler(r.Group("/api/note", auth))
 	task.Handler(r.Group("/api/task", auth))
+	agent.Handler(r.Group("/api/agent", auth))
 	share.Handler(r.Group("/api/share", auth))
 	space.Handler(r.Group("/api/space", auth))
 	system.Handler(r.Group("/api/system", auth))

@@ -6,6 +6,7 @@ import enErrors from './locales/en/errors.json'
 import enFlowchart from './locales/en/flowchart.json'
 import enLayout from './locales/en/layout.json'
 import enNotes from './locales/en/notes.json'
+import enProjects from './locales/en/projects.json'
 import enSettings from './locales/en/settings.json'
 import enTasks from './locales/en/tasks.json'
 import zhAuth from './locales/zh/auth.json'
@@ -16,6 +17,7 @@ import zhErrors from './locales/zh/errors.json'
 import zhFlowchart from './locales/zh/flowchart.json'
 import zhLayout from './locales/zh/layout.json'
 import zhNotes from './locales/zh/notes.json'
+import zhProjects from './locales/zh/projects.json'
 import zhSettings from './locales/zh/settings.json'
 import zhTasks from './locales/zh/tasks.json'
 
@@ -27,6 +29,7 @@ export const resources = {
     settings: enSettings,
     notes: enNotes,
     tasks: enTasks,
+    projects: enProjects,
     flowchart: enFlowchart,
     auth: enAuth,
     errors: enErrors,
@@ -39,6 +42,7 @@ export const resources = {
     settings: zhSettings,
     notes: zhNotes,
     tasks: zhTasks,
+    projects: zhProjects,
     flowchart: zhFlowchart,
     auth: zhAuth,
     errors: zhErrors,

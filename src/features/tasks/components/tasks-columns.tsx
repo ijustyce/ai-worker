@@ -142,9 +142,11 @@ export function getTasksColumns(
         />
       ),
       meta: { className: 'w-36 ps-1', tdClassName: 'ps-4' },
-      cell: ({ row }) => (
-        <div>{format(row.getValue('dueDate'), 'yyyy-MM-dd')}</div>
-      ),
+      cell: ({ row }) => {
+        const dueDate = row.getValue<Date | null>('dueDate')
+        // dueDate 可能为 null 或无效日期，避免 date-fns format 抛出 RangeError
+        return <div>{dueDate && !Number.isNaN(dueDate.getTime()) ? format(dueDate, 'yyyy-MM-dd') : ''}</div>
+      },
     },
     {
       id: 'actions',

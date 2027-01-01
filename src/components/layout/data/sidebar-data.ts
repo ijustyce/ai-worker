@@ -1,6 +1,7 @@
 import {
   NotebookPen,
   ListTodo,
+  FolderKanban,
   Workflow,
 } from 'lucide-react'
 import { type SidebarData } from '../types'
@@ -25,6 +26,11 @@ export const getSidebarData = (t: (key: string) => string): SidebarData => ({
           title: t('tasks'),
           url: '/tasks',
           icon: ListTodo,
+        },
+        {
+          title: t('projects'),
+          url: '/projects',
+          icon: FolderKanban,
         },
         {
           title: t('flowchart'),

@@ -43,6 +43,7 @@ import {
 } from '@/components/ui/dropdown-menu'
 import {
   DEFAULT_EDGE_OPTIONS,
+  DEFAULT_VIEW_ZOOM,
   H_GAP,
   KIND_STYLES,
   V_GAP,
@@ -251,6 +252,73 @@ type MinderNodeProps = {
   addTitle: string
 }
 
+type NodeLabelEditorProps = {
+  id: string
+  initialValue: string
+  textClassName: string
+  labelPlaceholder: string
+  onCommit: (id: string, value: string) => void
+  onCancel: () => void
+}
+
+/** 节点原地编辑：支持 Shift+Enter 换行，Enter 提交，Esc 取消。 */
+function NodeLabelEditor({
+  id,
+  initialValue,
+  textClassName,
+  labelPlaceholder,
+  onCommit,
+  onCancel,
+}: NodeLabelEditorProps) {
+  const [value, setValue] = useState(initialValue)
+  // Escape 取消后输入框会被卸载（不触发 blur），用该标记跳过下次误判。
+  const cancelRef = useRef(false)
+
+  return (
+    <>
+      {/* 隐藏的文字占位保持节点宽高，输入框覆盖其上实现原地编辑。 */}
+      <span
+        aria-hidden
+        className={`invisible line-clamp-2 font-medium break-all whitespace-pre-wrap ${textClassName}`}
+      >
+        {value}
+      </span>
+      <textarea
+        autoFocus
+        rows={1}
+        value={value}
+        onChange={(event) => setValue(event.target.value)}
+        onFocus={(event) => {
+          cancelRef.current = false
+          event.currentTarget.select()
+        }}
+        onKeyDown={(event) => {
+          // 阻止冒泡，避免触发画布的键盘快捷键与节点拖拽。
+          event.stopPropagation()
+          if (event.key === 'Enter' && !event.shiftKey) {
+            event.preventDefault()
+            onCommit(id, event.currentTarget.value)
+          } else if (event.key === 'Escape') {
+            event.preventDefault()
+            cancelRef.current = true
+            onCancel()
+          }
+        }}
+        onBlur={(event) => {
+          if (cancelRef.current) {
+            cancelRef.current = false
+            return
+          }
+          onCommit(id, event.currentTarget.value)
+        }}
+        aria-label={labelPlaceholder}
+        placeholder={labelPlaceholder}
+        className={`nodrag absolute inset-0 resize-none overflow-hidden rounded-lg bg-transparent px-4 py-2.5 text-center font-medium break-all whitespace-pre-wrap outline-none ${textClassName}`}
+      />
+    </>
+  )
+}
+
 function MinderNode({
   id,
   data,
@@ -266,8 +334,6 @@ function MinderNode({
   expandTitle,
   addTitle,
 }: MinderNodeProps & { id: string }) {
-  // Escape 取消后输入框会被卸载（不触发 blur），用该标记跳过下次误判。
-  const cancelRef = useRef(false)
   const isRoot = (data.dir ?? 0) === 0
   const onLeftSide = (data.dir ?? 0) < 0
   const style = isRoot
@@ -321,48 +387,20 @@ function MinderNode({
         />
       ) : null}
       {editing ? (
-        <>
-          {/* 隐藏的文字占位保持节点宽度，输入框覆盖其上实现原地编辑。 */}
-          <span
-            aria-hidden
-            className={`invisible line-clamp-2 font-medium break-all ${style.text}`}
-          >
-            {data.label}
-          </span>
-          <input
-            autoFocus
-            defaultValue={String(data.label ?? '')}
-            onFocus={(event) => {
-              cancelRef.current = false
-              event.currentTarget.select()
-            }}
-            onKeyDown={(event) => {
-              // 阻止冒泡，避免触发画布的键盘快捷键与节点拖拽。
-              event.stopPropagation()
-              if (event.key === 'Enter') {
-                event.preventDefault()
-                onCommitLabel(id, event.currentTarget.value)
-              } else if (event.key === 'Escape') {
-                event.preventDefault()
-                cancelRef.current = true
-                onCancelLabel()
-              }
-            }}
-            onBlur={(event) => {
-              if (cancelRef.current) {
-                cancelRef.current = false
-                return
-              }
-              onCommitLabel(id, event.currentTarget.value)
-            }}
-            aria-label={labelPlaceholder}
-            placeholder={labelPlaceholder}
-            className={`nodrag absolute inset-0 rounded-lg bg-transparent px-4 text-center font-medium outline-none ${style.text}`}
-          />
-        </>
+        <NodeLabelEditor
+          key={id}
+          id={id}
+          initialValue={String(data.label ?? '')}
+          textClassName={style.text}
+          labelPlaceholder={labelPlaceholder}
+          onCommit={onCommitLabel}
+          onCancel={onCancelLabel}
+        />
       ) : (
-        <span className={`line-clamp-2 font-medium break-all ${style.text}`}>
-          {data.label}
+        <span
+          className={`line-clamp-2 font-medium break-all whitespace-pre-wrap ${style.text}`}
+        >
+          {String(data.label ?? '')}
         </span>
       )}
 
@@ -601,7 +639,11 @@ export function FlowCanvas({
       ],
       eds,
     ])
-    void fitView({ padding: 0.15, duration: 300 })
+    void fitView({
+      padding: 0.15,
+      duration: 300,
+      maxZoom: DEFAULT_VIEW_ZOOM,
+    })
   }, [applyGraph, fitView, t])
 
   /** Appends a child under `parent` (kityminder: append child node). */
@@ -746,7 +788,11 @@ export function FlowCanvas({
   /** Re-runs the tidy layout on the whole graph and fits the viewport. */
   const relayout = useCallback(() => {
     applyGraph((nds, eds) => [nds, eds])
-    void fitView({ padding: 0.15, duration: 300 })
+    void fitView({
+      padding: 0.15,
+      duration: 300,
+      maxZoom: DEFAULT_VIEW_ZOOM,
+    })
   }, [applyGraph, fitView])
 
   const setResult = useCallback(
@@ -922,7 +968,7 @@ export function FlowCanvas({
         deleteKeyCode={null}
         defaultViewport={savedViewport ?? undefined}
         fitView={savedViewport === null}
-        fitViewOptions={{ padding: 0.15 }}
+        fitViewOptions={{ padding: 0.15, maxZoom: DEFAULT_VIEW_ZOOM }}
         minZoom={0.2}
         proOptions={{ hideAttribution: true }}
         className='bg-transparent'

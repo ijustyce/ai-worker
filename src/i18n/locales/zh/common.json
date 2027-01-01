@@ -38,6 +38,8 @@
     "selectedItems": "已选择 {{count}} 项",
     "searchPlaceholder": "按名称、邮箱、角色筛选...",
     "clearFilters": "清除筛选",
+    "moveUp": "上移",
+    "moveDown": "下移",
     "noResults": "未找到结果。",
     "noTitle": "无标题"
   },
