@@ -25,7 +25,12 @@ var (
 	dbErr  error
 )
 
-// getDB 按环境变量惰性建立数据库连接，并在首次使用时迁移表结构。
+// ResetDBForTest 重置包级数据库缓存，供其他包的测试在每个用例前切换到独立的临时库。
+func ResetDBForTest() {
+	dbOnce = sync.Once{}
+	db = nil
+	dbErr = nil
+}
 func getDB() (*gorm.DB, error) {
 	dbOnce.Do(func() {
 		var err error

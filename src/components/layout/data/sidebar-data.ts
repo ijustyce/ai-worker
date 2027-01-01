@@ -3,6 +3,7 @@ import {
   ListTodo,
   FolderKanban,
   Workflow,
+  Paperclip,
 } from 'lucide-react'
 import { type SidebarData } from '../types'
 
@@ -36,6 +37,16 @@ export const getSidebarData = (t: (key: string) => string): SidebarData => ({
           title: t('flowchart'),
           url: '/flowchart',
           icon: Workflow,
+        },
+      ],
+    },
+    {
+      title: t('other'),
+      items: [
+        {
+          title: t('attachments'),
+          url: '/attachments',
+          icon: Paperclip,
         },
       ],
     },

@@ -26,6 +26,7 @@ import { Route as AuthenticatedTasksIndexRouteImport } from './routes/_authentic
 import { Route as AuthenticatedProjectsIndexRouteImport } from './routes/_authenticated/projects/index'
 import { Route as AuthenticatedNotesIndexRouteImport } from './routes/_authenticated/notes/index'
 import { Route as AuthenticatedFlowchartIndexRouteImport } from './routes/_authenticated/flowchart/index'
+import { Route as AuthenticatedAttachmentsIndexRouteImport } from './routes/_authenticated/attachments/index'
 import { Route as AuthenticatedSettingsPasswordRouteImport } from './routes/_authenticated/settings/password'
 import { Route as AuthenticatedSettingsDisplayRouteImport } from './routes/_authenticated/settings/display'
 import { Route as AuthenticatedSettingsDevicesRouteImport } from './routes/_authenticated/settings/devices'
@@ -123,6 +124,12 @@ const AuthenticatedFlowchartIndexRoute =
     path: '/flowchart/',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedAttachmentsIndexRoute =
+  AuthenticatedAttachmentsIndexRouteImport.update({
+    id: '/attachments/',
+    path: '/attachments/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedSettingsPasswordRoute =
   AuthenticatedSettingsPasswordRouteImport.update({
     id: '/password',
@@ -199,6 +206,7 @@ export interface FileRoutesByFullPath {
   '/settings/devices': typeof AuthenticatedSettingsDevicesRoute
   '/settings/display': typeof AuthenticatedSettingsDisplayRoute
   '/settings/password': typeof AuthenticatedSettingsPasswordRoute
+  '/attachments/': typeof AuthenticatedAttachmentsIndexRoute
   '/flowchart/': typeof AuthenticatedFlowchartIndexRoute
   '/notes/': typeof AuthenticatedNotesIndexRoute
   '/projects/': typeof AuthenticatedProjectsIndexRoute
@@ -226,6 +234,7 @@ export interface FileRoutesByTo {
   '/settings/devices': typeof AuthenticatedSettingsDevicesRoute
   '/settings/display': typeof AuthenticatedSettingsDisplayRoute
   '/settings/password': typeof AuthenticatedSettingsPasswordRoute
+  '/attachments': typeof AuthenticatedAttachmentsIndexRoute
   '/flowchart': typeof AuthenticatedFlowchartIndexRoute
   '/notes': typeof AuthenticatedNotesIndexRoute
   '/projects': typeof AuthenticatedProjectsIndexRoute
@@ -255,6 +264,7 @@ export interface FileRoutesById {
   '/_authenticated/settings/devices': typeof AuthenticatedSettingsDevicesRoute
   '/_authenticated/settings/display': typeof AuthenticatedSettingsDisplayRoute
   '/_authenticated/settings/password': typeof AuthenticatedSettingsPasswordRoute
+  '/_authenticated/attachments/': typeof AuthenticatedAttachmentsIndexRoute
   '/_authenticated/flowchart/': typeof AuthenticatedFlowchartIndexRoute
   '/_authenticated/notes/': typeof AuthenticatedNotesIndexRoute
   '/_authenticated/projects/': typeof AuthenticatedProjectsIndexRoute
@@ -284,6 +294,7 @@ export interface FileRouteTypes {
     | '/settings/devices'
     | '/settings/display'
     | '/settings/password'
+    | '/attachments/'
     | '/flowchart/'
     | '/notes/'
     | '/projects/'
@@ -311,6 +322,7 @@ export interface FileRouteTypes {
     | '/settings/devices'
     | '/settings/display'
     | '/settings/password'
+    | '/attachments'
     | '/flowchart'
     | '/notes'
     | '/projects'
@@ -339,6 +351,7 @@ export interface FileRouteTypes {
     | '/_authenticated/settings/devices'
     | '/_authenticated/settings/display'
     | '/_authenticated/settings/password'
+    | '/_authenticated/attachments/'
     | '/_authenticated/flowchart/'
     | '/_authenticated/notes/'
     | '/_authenticated/projects/'
@@ -480,6 +493,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedFlowchartIndexRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/attachments/': {
+      id: '/_authenticated/attachments/'
+      path: '/attachments'
+      fullPath: '/attachments/'
+      preLoaderRoute: typeof AuthenticatedAttachmentsIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/settings/password': {
       id: '/_authenticated/settings/password'
       path: '/password'
@@ -575,6 +595,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedFlowchartFlowIdRoute: typeof AuthenticatedFlowchartFlowIdRoute
   AuthenticatedNotesNoteIdRoute: typeof AuthenticatedNotesNoteIdRoute
   AuthenticatedNotesNewRoute: typeof AuthenticatedNotesNewRoute
+  AuthenticatedAttachmentsIndexRoute: typeof AuthenticatedAttachmentsIndexRoute
   AuthenticatedFlowchartIndexRoute: typeof AuthenticatedFlowchartIndexRoute
   AuthenticatedNotesIndexRoute: typeof AuthenticatedNotesIndexRoute
   AuthenticatedProjectsIndexRoute: typeof AuthenticatedProjectsIndexRoute
@@ -588,6 +609,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedFlowchartFlowIdRoute: AuthenticatedFlowchartFlowIdRoute,
   AuthenticatedNotesNoteIdRoute: AuthenticatedNotesNoteIdRoute,
   AuthenticatedNotesNewRoute: AuthenticatedNotesNewRoute,
+  AuthenticatedAttachmentsIndexRoute: AuthenticatedAttachmentsIndexRoute,
   AuthenticatedFlowchartIndexRoute: AuthenticatedFlowchartIndexRoute,
   AuthenticatedNotesIndexRoute: AuthenticatedNotesIndexRoute,
   AuthenticatedProjectsIndexRoute: AuthenticatedProjectsIndexRoute,

@@ -23,7 +23,7 @@
     "selectAll": "Select all",
     "selectRow": "Select row",
     "columns": {
-      "title": "Title",
+      "title": "Description",
       "project": "Project",
       "status": "Status"
     },
@@ -107,7 +107,7 @@
     }
   },
   "deleteDialog": {
-    "title": "Delete this task: {{id}} ?",
+    "title": "Delete this task?",
     "description": "You are about to delete a task with the ID <1>{{id}}</1>.<3 />This action cannot be undone.",
     "confirm": "Delete",
     "deleted": "The task has been deleted.",
@@ -124,17 +124,18 @@
     "updateTitle": "Update Task",
     "createDescription": "Add a new task by providing necessary info. Click save when you're done.",
     "updateDescription": "Update the task by providing necessary info. Click save when you're done.",
-    "title": "Title",
-    "titlePlaceholder": "Enter a title",
+    "title": "Description",
+    "titlePlaceholder": "Enter a description",
     "status": "Status",
     "statusPlaceholder": "Select dropdown",
+    "attachments": "Attachments",
     "label": "Label",
     "project": "Project",
     "close": "Close",
     "save": "Save changes",
     "noWorkspace": "Select or create a workspace from the sidebar before saving tasks.",
     "validation": {
-      "titleRequired": "Title is required.",
+      "titleRequired": "Description is required.",
       "statusRequired": "Please select a status.",
       "labelRequired": "Please select a label.",
       "priorityRequired": "Please choose a priority."

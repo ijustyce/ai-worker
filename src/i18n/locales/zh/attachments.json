@@ -1,0 +1,38 @@
+{
+  "title": "附件管理",
+  "empty": "暂无附件。",
+  "deleted": "已删除",
+  "pagination": {
+    "prev": "上一页",
+    "next": "下一页",
+    "pageInfo": "第 {{page}} / {{total}} 页，共 {{count}} 条。"
+  },
+  "source": {
+    "projectTask": "项目任务附件"
+  },
+  "upload": {
+    "select": "选择附件",
+    "remove": "移除附件"
+  },
+  "orphan": {
+    "scan": "残留扫描",
+    "purge": "删除残留",
+    "scanTitle": "残留扫描",
+    "scanDesc": "自动检查当前工作区内的附件是否被引用，若无引用附件将被标记为已删除。是否执行？",
+    "purgeTitle": "删除残留",
+    "purgeDesc": "将当前工作区内已标记为删除的附件从数据表及本地磁盘彻底移除。此操作不可撤销。是否执行？",
+    "scanResult": "残留扫描完成：共扫描 {{scanned}} 个，标记 {{marked}} 个。",
+    "purgeResult": "已彻底删除 {{purged}} 个残留附件。"
+  },
+  "detail": {
+    "title": "附件详情",
+    "description": "附件 {{filename}} 的信息如下。",
+    "filename": "文件名",
+    "type": "类型",
+    "source": "关联类型",
+    "refId": "关联 ID",
+    "uploadedAt": "上传日期",
+    "close": "关闭",
+    "download": "下载"
+  }
+}

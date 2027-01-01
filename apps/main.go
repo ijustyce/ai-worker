@@ -11,6 +11,7 @@ import (
 	"github.com/gin-gonic/gin"
 
 	"ai-notes/agent"
+	"ai-notes/attachment"
 	"ai-notes/blog"
 	"ai-notes/flow"
 	"ai-notes/note"
@@ -49,6 +50,7 @@ func main() {
 	share.Handler(r.Group("/api/share", auth))
 	space.Handler(r.Group("/api/space", auth))
 	system.Handler(r.Group("/api/system", auth))
+	attachment.Handler(r.Group("/api/attachment", auth))
 	user.Handler(r.Group("/api/user"))
 
 	// 未匹配的后端路径仍返回 JSON；其余请求交给前端，由浏览器路由处理页面刷新。

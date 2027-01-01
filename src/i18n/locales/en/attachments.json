@@ -1,0 +1,38 @@
+{
+  "title": "Attachments",
+  "empty": "No attachments.",
+  "deleted": "Deleted",
+  "pagination": {
+    "prev": "Previous",
+    "next": "Next",
+    "pageInfo": "Page {{page}} of {{total}}, {{count}} items."
+  },
+  "source": {
+    "projectTask": "Project task attachment"
+  },
+  "upload": {
+    "select": "Select attachments",
+    "remove": "Remove attachment"
+  },
+  "orphan": {
+    "scan": "Scan orphans",
+    "purge": "Delete orphans",
+    "scanTitle": "Orphan Scan",
+    "scanDesc": "Check whether attachments in the current workspace are still referenced; unreferenced attachments will be marked as deleted. Proceed?",
+    "purgeTitle": "Delete Orphans",
+    "purgeDesc": "Permanently remove attachments marked as deleted in the current workspace from the database and local disk. This action cannot be undone. Proceed?",
+    "scanResult": "Orphan scan done: {{scanned}} scanned, {{marked}} marked.",
+    "purgeResult": "Purged {{purged}} orphan attachment(s)."
+  },
+  "detail": {
+    "title": "Attachment Details",
+    "description": "Details of attachment {{filename}}.",
+    "filename": "Filename",
+    "type": "Type",
+    "source": "Source",
+    "refId": "Reference ID",
+    "uploadedAt": "Uploaded",
+    "close": "Close",
+    "download": "Download"
+  }
+}

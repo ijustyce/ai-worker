@@ -5,6 +5,7 @@ import (
 
 	"github.com/gin-gonic/gin"
 
+	"ai-notes/attachment"
 	"ai-notes/system"
 )
 
@@ -28,5 +29,7 @@ func deleteTask(c *gin.Context) {
 		c.JSON(http.StatusNotFound, gin.H{"error": "task not found"})
 		return
 	}
+	// 任务删除后，将其关联的附件标记为已删除（软删除）。
+	_ = attachment.MarkDeletedByRef(uint(id))
 	c.JSON(http.StatusOK, gin.H{"data": gin.H{"id": id}})
 }

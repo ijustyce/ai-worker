@@ -1,4 +1,5 @@
 import enAuth from './locales/en/auth.json'
+import enAttachments from './locales/en/attachments.json'
 import enComingSoon from './locales/en/coming-soon.json'
 import enCommon from './locales/en/common.json'
 import enConfig from './locales/en/config.json'
@@ -10,6 +11,7 @@ import enProjects from './locales/en/projects.json'
 import enSettings from './locales/en/settings.json'
 import enTasks from './locales/en/tasks.json'
 import zhAuth from './locales/zh/auth.json'
+import zhAttachments from './locales/zh/attachments.json'
 import zhComingSoon from './locales/zh/coming-soon.json'
 import zhCommon from './locales/zh/common.json'
 import zhConfig from './locales/zh/config.json'
@@ -25,6 +27,7 @@ export const resources = {
   en: {
     common: enCommon,
     layout: enLayout,
+    attachments: enAttachments,
     config: enConfig,
     settings: enSettings,
     notes: enNotes,
@@ -38,6 +41,7 @@ export const resources = {
   zh: {
     common: zhCommon,
     layout: zhLayout,
+    attachments: zhAttachments,
     config: zhConfig,
     settings: zhSettings,
     notes: zhNotes,

@@ -23,7 +23,7 @@
     "selectAll": "全选",
     "selectRow": "选择行",
     "columns": {
-      "title": "标题",
+      "title": "描述",
       "project": "所属项目",
       "status": "状态"
     },
@@ -102,7 +102,7 @@
     }
   },
   "deleteDialog": {
-    "title": "删除此任务：{{id}} ？",
+    "title": "删除此任务？",
     "description": "您即将删除 ID 为 <1>{{id}}</1> 的任务。<3 />此操作无法撤销。",
     "confirm": "删除",
     "deleted": "任务已删除。",
@@ -119,17 +119,18 @@
     "updateTitle": "更新任务",
     "createDescription": "填写必要信息以添加新任务。完成后点击保存。",
     "updateDescription": "填写必要信息以更新任务。完成后点击保存。",
-    "title": "标题",
-    "titlePlaceholder": "输入标题",
+    "title": "描述",
+    "titlePlaceholder": "输入描述",
     "status": "状态",
     "statusPlaceholder": "选择下拉选项",
+    "attachments": "附件",
     "label": "标签",
     "project": "所属项目",
     "close": "关闭",
     "save": "保存更改",
     "noWorkspace": "保存任务前，请先在侧边栏选择或创建工作区。",
     "validation": {
-      "titleRequired": "标题为必填项。",
+      "titleRequired": "描述为必填项。",
       "statusRequired": "请选择一个状态。",
       "labelRequired": "请选择一个标签。",
       "priorityRequired": "请选择一个优先级。"

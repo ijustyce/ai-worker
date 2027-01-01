@@ -29,6 +29,7 @@ ai-notes-server
 xwzw
 ai_notes.db
 ./apps/ai_notes.db
+./apps/data
 .tanstack
 
 # Test coverage

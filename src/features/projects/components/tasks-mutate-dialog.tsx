@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { z } from 'zod'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -6,6 +6,12 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from '@/i18n'
 import { toast } from 'sonner'
 import { createAgentTask, updateAgentTask } from '@/api/agent'
+import {
+  type AttachmentDTO,
+  deleteAttachment,
+  listAttachments,
+  uploadAttachment,
+} from '@/api/attachments'
 import { getCurrentWorkspace } from '@/api/workspaces'
 import { Button } from '@/components/ui/button'
 import {
@@ -27,6 +33,7 @@ import {
 } from '@/components/ui/form'
 import { Textarea } from '@/components/ui/textarea'
 import { SelectDropdown } from '@/components/select-dropdown'
+import { AttachmentUpload } from '@/features/attachments/components/attachment-upload'
 import { getStatuses, type TranslateFn } from '../data/data'
 import { type Task } from '../data/schema'
 import { tasksQueryKey, useTasks } from './tasks-provider'
@@ -62,6 +69,26 @@ export function TasksMutateDialog({
   })
   const noWorkspace = currentWorkspace === null
 
+  // 待上传的附件文件；任务保存成功后逐个上传，以任务 ID 作为 refId 关联。
+  const [attachmentFiles, setAttachmentFiles] = useState<File[]>([])
+  // 编辑弹窗打开时查询该任务已关联的附件（与 workspace-current 相同的
+  // react-query 模式，避免在 effect 内直接 setState）。
+  const { data: existingAttachments = [] } = useQuery({
+    queryKey: ['attachments', 'ref', currentRow?.id],
+    queryFn: async () =>
+      (await listAttachments({ refId: currentRow!.id })).data,
+    enabled: open && !!currentRow,
+  })
+
+  // 移除已上传的附件：调用后端软删除接口并刷新附件查询。
+  const removeExistingAttachment = (attachment: AttachmentDTO) => {
+    deleteAttachment(attachment.id).then(() => {
+      queryClient.invalidateQueries({
+        queryKey: ['attachments', 'ref', currentRow?.id],
+      })
+    })
+  }
+
   const formSchema = buildFormSchema(t)
   type TaskForm = z.infer<typeof formSchema>
 
@@ -88,12 +115,25 @@ export function TasksMutateDialog({
   const invalidate = () =>
     queryClient.invalidateQueries({ queryKey: [...tasksQueryKey, 'list'] })
 
+  const resetAttachments = () => setAttachmentFiles([])
+
+  // 任务保存成功后，把所选附件逐个上传，refId 关联任务 ID。
+  const uploadAttachmentsFor = async (taskId: number) => {
+    for (const file of attachmentFiles) {
+      await uploadAttachment(file, taskId)
+    }
+  }
+
   const createMutation = useMutation({
-    mutationFn: (input: Parameters<typeof createAgentTask>[0]) =>
-      createAgentTask(input),
+    mutationFn: async (input: Parameters<typeof createAgentTask>[0]) => {
+      const task = await createAgentTask(input)
+      await uploadAttachmentsFor(task.id)
+      return task
+    },
     onSuccess: () => {
       onOpenChange(false)
       form.reset()
+      resetAttachments()
       invalidate()
       toast.success(t('toast.created'))
     },
@@ -101,11 +141,15 @@ export function TasksMutateDialog({
   })
 
   const updateMutation = useMutation({
-    mutationFn: (payload: Parameters<typeof updateAgentTask>[1]) =>
-      updateAgentTask(currentRow!.id, payload),
+    mutationFn: async (payload: Parameters<typeof updateAgentTask>[1]) => {
+      const task = await updateAgentTask(currentRow!.id, payload)
+      await uploadAttachmentsFor(task.id)
+      return task
+    },
     onSuccess: () => {
       onOpenChange(false)
       form.reset()
+      resetAttachments()
       invalidate()
       toast.success(t('toast.updated'))
     },
@@ -133,6 +177,7 @@ export function TasksMutateDialog({
       onOpenChange={(v) => {
         onOpenChange(v)
         form.reset()
+        resetAttachments()
       }}
     >
       <DialogContent
@@ -179,6 +224,15 @@ export function TasksMutateDialog({
                 </FormItem>
               )}
             />
+            <div className='space-y-2'>
+              <p className='text-sm font-medium'>{t('dialog.attachments')}</p>
+              <AttachmentUpload
+                pendingFiles={attachmentFiles}
+                onPendingFilesChange={setAttachmentFiles}
+                existing={existingAttachments}
+                onRemoveExisting={removeExistingAttachment}
+              />
+            </div>
             <div className='grid grid-cols-[144px_minmax(0,1fr)] gap-x-3 gap-y-4 sm:grid-cols-[180px_minmax(0,1fr)] sm:gap-x-6'>
               <FormField
                 control={form.control}

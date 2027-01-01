@@ -1,4 +1,3 @@
-import { Trans } from 'react-i18next'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from '@/i18n'
 import { toast } from 'sonner'
@@ -69,14 +68,8 @@ export function TasksDialogs() {
               }, 500)
             }}
             className='max-w-md'
-            title={t('deleteDialog.title', { id: currentRow.id })}
-            desc={
-              <Trans
-                i18nKey='deleteDialog.description'
-                values={{ id: currentRow.id }}
-                components={{ 1: <strong />, 3: <br /> }}
-              />
-            }
+            title={t('deleteDialog.title')}
+            desc={currentRow.title}
             confirmText={t('deleteDialog.confirm')}
           />
         </>
