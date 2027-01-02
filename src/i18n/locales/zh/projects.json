@@ -23,7 +23,7 @@
     "selectAll": "全选",
     "selectRow": "选择行",
     "columns": {
-      "title": "描述",
+      "title": "标题",
       "project": "所属项目",
       "status": "状态"
     },

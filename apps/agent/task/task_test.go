@@ -89,14 +89,16 @@ func TestTaskCRUD(t *testing.T) {
 
 	// 创建：缺省 status 为 "to do"
 	w = doJSON(t, r, http.MethodPost, "/api/agent/tasks", map[string]any{
-		"projectId": 1,
-		"title":     "write docs",
+		"projectId":   1,
+		"title":       "write docs",
+		"description": "multi line body",
 	})
 	if w.Code != http.StatusCreated {
 		t.Fatalf("create: status = %d, body = %s", w.Code, w.Body.String())
 	}
 	created := decodeData(t, w)
-	if created["status"] != "to do" || created["title"] != "write docs" {
+	if created["status"] != "to do" || created["title"] != "write docs" ||
+		created["description"] != "multi line body" {
 		t.Fatalf("create: unexpected data %v", created)
 	}
 
@@ -125,13 +127,14 @@ func TestTaskCRUD(t *testing.T) {
 		t.Fatalf("list: expected 2 tasks, got %d", len(list.Data))
 	}
 
-	// 部分更新：仅改 status
-	w = doJSON(t, r, http.MethodPut, "/api/agent/tasks/1", map[string]any{"status": "done"})
+	// 部分更新：改 status 与 description，未出现的字段保持不变
+	w = doJSON(t, r, http.MethodPut, "/api/agent/tasks/1", map[string]any{"status": "done", "description": "updated body"})
 	if w.Code != http.StatusOK {
 		t.Fatalf("update: status = %d, body = %s", w.Code, w.Body.String())
 	}
 	updated := decodeData(t, w)
-	if updated["status"] != "done" || updated["title"] != "write docs" {
+	if updated["status"] != "done" || updated["title"] != "write docs" ||
+		updated["description"] != "updated body" {
 		t.Fatalf("update: partial update broken, got %v", updated)
 	}
 	// 非法 status → 400

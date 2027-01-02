@@ -45,11 +45,12 @@ func createTask(c *gin.Context) {
 		return
 	}
 	t := Task{
-		SpaceID:   spaceID,
-		UserID:    system.CurrentUserID(c),
-		ProjectID: req.ProjectID,
-		Title:     req.Title,
-		Status:    req.Status,
+		SpaceID:     spaceID,
+		UserID:      system.CurrentUserID(c),
+		ProjectID:   req.ProjectID,
+		Title:       req.Title,
+		Description: req.Description,
+		Status:      req.Status,
 	}
 	if err := db.Create(&t).Error; err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})

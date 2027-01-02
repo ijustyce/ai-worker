@@ -131,6 +131,7 @@ func (c *opencodeClient) messageStats(sessionID string) (tokens int, cost float6
 	var messages = resp.Data
 	for _, m := range messages {
 		tokens += m.Tokens.Input + m.Tokens.Output + m.Tokens.Reasoning
+		// tokens += m.Tokens.Output + m.Tokens.Reasoning
 		cost += m.Cost
 	}
 	return tokens, cost
