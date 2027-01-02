@@ -122,19 +122,26 @@ func (c *opencodeClient) sessionIdle(sessionID string) bool {
 	return true
 }
 
-// messageStats 汇总会话所有消息的 tokens 与 cost。
-func (c *opencodeClient) messageStats(sessionID string) (tokens int, cost float64) {
+// messageStats 汇总会话的 tokens、cost 与生成速度，口径与 OpenCode 桌面端一致：
+// tokens 只计 assistant 消息的 output + reasoning（忽略 input）；
+// speed = tokens / Σ(assistant 消息的 completed - created)。cost 由服务端计费返回。
+func (c *opencodeClient) messageStats(sessionID string) (tokens int, cost float64, speed float64) {
 	var resp respData
 	if err := c.doJSON(http.MethodGet, "/api/session/"+sessionID+"/message", nil, &resp); err != nil {
-		return 0, 0
+		return 0, 0, 0
 	}
-	var messages = resp.Data
-	for _, m := range messages {
-		tokens += m.Tokens.Input + m.Tokens.Output + m.Tokens.Reasoning
-		// tokens += m.Tokens.Output + m.Tokens.Reasoning
+	var elapsed int64 // 生成耗时（毫秒）
+	for _, m := range resp.Data {
 		cost += m.Cost
+		if m.Type == "assistant" && m.Time.Created > 0 && m.Time.Completed > 0 {
+			tokens += m.Tokens.Output + m.Tokens.Reasoning
+			elapsed += m.Time.Completed - m.Time.Created
+		}
 	}
-	return tokens, cost
+	if elapsed > 0 {
+		speed = float64(tokens) / (float64(elapsed) / 1000)
+	}
+	return tokens, cost, speed
 }
 
 // doJSON 发起请求并把 JSON 响应解码到 out。

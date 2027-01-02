@@ -141,18 +141,13 @@ func processOnce(client *opencodeClient) {
 			continue
 		}
 		takes := time.Since(begin).Seconds()
-		tokens := stats.tokens
-		speed := 0.0
-		if takes > 0 {
-			speed = float64(tokens) / takes
-		}
 		db.Model(taskEntity{}).Where("id = ?", t.ID).Updates(map[string]any{
 			"status":       "done",
 			"begin_at":     begin.UTC(),
 			"completed_at": time.Now().UTC(),
 			"takes":        takes,
-			"tokens":       tokens,
-			"speed":        speed,
+			"tokens":       stats.tokens,
+			"speed":        stats.speed,
 			"cost":         stats.cost,
 		})
 	}
@@ -162,6 +157,7 @@ func processOnce(client *opencodeClient) {
 type taskStats struct {
 	tokens int
 	cost   float64
+	speed  float64
 }
 
 // executeTask 在 OpenCode 中执行单个任务：创建/复用会话、发送 prompt、
@@ -227,7 +223,7 @@ func executeTask(client *opencodeClient, t taskEntity) (taskStats, error) {
 		}
 		time.Sleep(pollInterval)
 	}
-	stats.tokens, stats.cost = client.messageStats(sessionID)
+	stats.tokens, stats.cost, stats.speed = client.messageStats(sessionID)
 	return stats, nil
 }
 
