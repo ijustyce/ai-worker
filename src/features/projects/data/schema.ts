@@ -6,6 +6,8 @@ export const taskSchema = z.object({
   // 与下拉选项 value 的形态保持一致：0 表示系统预留项目，null 归一为 0。
   projectId: z.number().nullish().default(0),
   title: z.string(),
+  // 任务描述：多行输入时为首行外的内容，单行输入时为空。
+  description: z.string().default(''),
   status: z.string(),
   // worker 执行统计，仅在任务完成后有值；缺省为 0。
   cost: z.number().default(0),

@@ -12,7 +12,7 @@ export type AgentTask = {
   id: number
   projectId: number
   title: string
-  /** 描述：多行输入时为首行之外的内容，单行输入时与标题相同。 */
+  /** 描述：多行输入时为首行外的内容，单行输入时为空。 */
   description: string
   status: string
   /** 花费（美元），worker 执行完成后回写。 */
@@ -27,13 +27,13 @@ export type AgentTask = {
 
 type DataResponse<T> = { data: T }
 
-/** 拆分用户输入为标题与描述：单行文本时两者相同，多行时首行为标题、其余为描述。 */
+/** 拆分用户输入为标题与描述：单行文本时描述为空，多行时首行为标题、其余为描述。 */
 export function splitTitleDescription(text: string): {
   title: string
   description: string
 } {
   const newlineIndex = text.indexOf('\n')
-  if (newlineIndex === -1) return { title: text, description: text }
+  if (newlineIndex === -1) return { title: text, description: '' }
   return {
     title: text.slice(0, newlineIndex),
     description: text.slice(newlineIndex + 1),

@@ -100,7 +100,10 @@ export function TasksMutateDialog({
     resolver: zodResolver(formSchema),
     defaultValues: currentRow
       ? {
-          title: currentRow.title,
+          // 回填：有描述时用 title + 换行 + 描述，仅 title 时保持单行。
+          title: currentRow.description
+            ? `${currentRow.title}\n${currentRow.description}`
+            : currentRow.title,
           status: currentRow.status,
           priority: String(currentRow.projectId),
         }

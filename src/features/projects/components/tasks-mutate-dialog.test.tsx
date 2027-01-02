@@ -152,7 +152,7 @@ describe('TasksMutateDialog', () => {
     })
     expect(createAgentTask).toHaveBeenCalledWith({
       title: 'New task title',
-      description: 'New task title',
+      description: '',
       status: 'in progress',
       projectId: 1,
     })
@@ -181,7 +181,7 @@ describe('TasksMutateDialog', () => {
     })
     expect(updateAgentTask).toHaveBeenCalledWith(MOCK_TASK.id, {
       title: MOCK_TASK.title,
-      description: MOCK_TASK.title,
+      description: '',
       status: MOCK_TASK.status,
       projectId: MOCK_TASK.projectId,
     })

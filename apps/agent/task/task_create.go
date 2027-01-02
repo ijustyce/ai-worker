@@ -12,9 +12,10 @@ import (
 // status 缺省时为 "to do"，且必须为合法取值。
 func createTask(c *gin.Context) {
 	var req struct {
-		ProjectID uint   `json:"projectId"`
-		Title     string `json:"title"`
-		Status    string `json:"status"`
+		ProjectID   uint   `json:"projectId"`
+		Title       string `json:"title"`
+		Description string `json:"description"`
+		Status      string `json:"status"`
 	}
 	if err := c.ShouldBindJSON(&req); err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{"error": "invalid request body"})

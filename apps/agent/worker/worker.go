@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"log"
 	"os"
+	"strings"
 	"sync"
 	"time"
 
@@ -199,8 +200,12 @@ func executeTask(client *opencodeClient, t taskEntity) (taskStats, error) {
 		setClientSessionID(sessionID)
 	}
 
-	// 组装 prompt parts：文本 + 图片附件。
-	parts := []part{{Type: "text", Text: t.Title}}
+	// prompt 文本优先取任务描述，无描述时用标题；另附图片附件。
+	promptText := t.Description
+	if strings.TrimSpace(promptText) == "" {
+		promptText = t.Title
+	}
+	parts := []part{{Type: "text", Text: promptText}}
 	for _, img := range taskImages(t) {
 		p, err := imagePart(img)
 		if err != nil {
@@ -239,7 +244,7 @@ func taskImages(t taskEntity) []string {
 	paths := make([]string, 0, len(rows))
 	dir := attachmentDir()
 	for _, r := range rows {
-		paths = append(paths, dir + "/" + r.Filename)
+		paths = append(paths, dir+"/"+r.Filename)
 	}
 	return paths
 }
@@ -265,9 +270,10 @@ var (
 
 // taskEntity 映射 agent_tasks 表，避免依赖 agent/task 包。
 type taskEntity struct {
-	ID        uint   `gorm:"column:id"`
-	ProjectID uint   `gorm:"column:project_id"`
-	Title     string `gorm:"column:title"`
+	ID          uint   `gorm:"column:id"`
+	ProjectID   uint   `gorm:"column:project_id"`
+	Title       string `gorm:"column:title"`
+	Description string `gorm:"column:description"`
 }
 
 func (taskEntity) TableName() string { return "agent_tasks" }

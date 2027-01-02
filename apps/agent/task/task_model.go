@@ -23,6 +23,7 @@ type Task struct {
 	UserID      string     `json:"-" gorm:"type:varchar(100);not null;index"`
 	ProjectID   uint       `json:"projectId" gorm:"not null;default:0;index"`
 	Title       string     `json:"title" gorm:"type:varchar(255);not null"`
+	Description string     `json:"description" gorm:"type:text"`
 	Status      string     `json:"status" gorm:"type:varchar(50);not null;default:'to do'"`
 	Sort        int        `json:"sort" gorm:"not null;default:0;index"`
 	Cost        float64    `json:"cost" gorm:"not null;default:0"`
@@ -39,9 +40,9 @@ func (Task) TableName() string { return "agent_tasks" }
 // validStatuses 与前端可选项保持一致，用于入参校验。
 var validStatuses = map[string]bool{
 	"to do":       true,
-	"in progress":  true,
-	"done":         true,
-	"archived":     true,
+	"in progress": true,
+	"done":        true,
+	"archived":    true,
 }
 
 var (
