@@ -1,7 +1,10 @@
 import { useEffect } from 'react'
+import { AxiosError } from 'axios'
 import { Outlet, useNavigate } from '@tanstack/react-router'
+import { toast } from 'sonner'
 import { getMe } from '@/api/auth'
 import { useAuthStore } from '@/stores/auth-store'
+import { getApiErrorMessage } from '@/lib/api-error'
 import { getCookie } from '@/lib/cookies'
 import { cn } from '@/lib/utils'
 import { LayoutProvider } from '@/context/layout-provider'
@@ -20,8 +23,9 @@ export function AuthenticatedLayout({ children }: AuthenticatedLayoutProps) {
   const { auth } = useAuthStore()
   const { accessToken, user, setUser, reset } = auth
 
-  // 刷新页面后恢复会话：本地有令牌但尚无用户信息时，向后端拉取当前用户；
-  // 令牌无效或已过期时清除会话并返回登录页。
+  // 刷新页面后恢复会话：本地有令牌但尚无用户信息时，向后端拉取当前用户。
+  // 仅在会话确实失效（后端返回 401/403）时清除本地会话并返回登录页；
+  // 后端宕机、网络故障等其他错误保留登录状态，仅弹窗提示。
   useEffect(() => {
     if (accessToken && !user) {
       let cancelled = false
@@ -29,10 +33,18 @@ export function AuthenticatedLayout({ children }: AuthenticatedLayoutProps) {
         .then((u) => {
           if (!cancelled) setUser(u)
         })
-        .catch(() => {
+        .catch((error: unknown) => {
           if (!cancelled) {
-            reset()
-            navigate({ to: '/sign-in', replace: true })
+            const status =
+              error instanceof AxiosError ? error.response?.status : undefined
+            if (status === 401 || status === 403) {
+              reset()
+              navigate({ to: '/sign-in', replace: true })
+            } else {
+              toast.error(
+                getApiErrorMessage(error, '无法连接服务器，请稍后重试')
+              )
+            }
           }
         })
       return () => {

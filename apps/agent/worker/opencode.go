@@ -41,8 +41,10 @@ type promptBody struct {
 type messageInfo struct {
 	Type string `json:"type"`
 	Time struct {
-		Created   int64 `json:"created"`
-		Completed int64 `json:"completed"`
+		Created    int64 `json:"created"`
+		FirstToken int64 `json:"firstToken"`
+		Streamed   int64 `json:"streamed"`
+		Completed  int64 `json:"completed"`
 	} `json:"time"`
 	Tokens struct {
 		Input     int `json:"input"`
@@ -124,7 +126,7 @@ func (c *opencodeClient) sessionIdle(sessionID string) bool {
 
 // messageStats 汇总会话的 tokens、cost 与生成速度，口径与 OpenCode 桌面端一致：
 // tokens 只计 assistant 消息的 output + reasoning（忽略 input）；
-// speed = tokens / Σ(assistant 消息的 completed - created)。cost 由服务端计费返回。
+// speed = tokens / Σ(assistant 消息的 streamed - firstToken)。cost 由服务端计费返回。
 func (c *opencodeClient) messageStats(sessionID string) (tokens int, cost float64, speed float64) {
 	var resp respData
 	if err := c.doJSON(http.MethodGet, "/api/session/"+sessionID+"/message", nil, &resp); err != nil {
@@ -133,9 +135,9 @@ func (c *opencodeClient) messageStats(sessionID string) (tokens int, cost float6
 	var elapsed int64 // 生成耗时（毫秒）
 	for _, m := range resp.Data {
 		cost += m.Cost
-		if m.Type == "assistant" && m.Time.Created > 0 && m.Time.Completed > 0 {
+		if m.Type == "assistant" && m.Time.Streamed > m.Time.FirstToken {
 			tokens += m.Tokens.Output + m.Tokens.Reasoning
-			elapsed += m.Time.Completed - m.Time.Created
+			elapsed += m.Time.Streamed - m.Time.FirstToken
 		}
 	}
 	if elapsed > 0 {

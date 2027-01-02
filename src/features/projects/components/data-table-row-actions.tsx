@@ -48,7 +48,6 @@ export function DataTableRowActions<TData>({
         >
           {t('rowActions.edit')}
         </DropdownMenuItem>
-        <DropdownMenuItem disabled>{t('rowActions.copy')}</DropdownMenuItem>
         <DropdownMenuItem
           disabled={taskIndex <= 0}
           onClick={() => moveTask(task.id, 'up')}

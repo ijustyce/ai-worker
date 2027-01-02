@@ -46,8 +46,6 @@ export function DataTableRowActions<TData>({
         >
           {t('rowActions.edit')}
         </DropdownMenuItem>
-        <DropdownMenuItem disabled>{t('rowActions.copy')}</DropdownMenuItem>
-        <DropdownMenuItem disabled>{t('rowActions.favorite')}</DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem
           disabled={task.status === 'archived'}
