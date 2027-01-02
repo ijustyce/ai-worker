@@ -10,7 +10,6 @@ import (
 	"net/url"
 	"os"
 	"strings"
-	"time"
 )
 
 // Worker 环境变量名。
@@ -40,8 +39,8 @@ type promptBody struct {
 // messageInfo 对应 OpenCode 消息的元信息，用于统计 tokens 与耗时。
 // OpenCode v2 消息使用 "type" 字段标识类型（assistant/user/idle）。
 type messageInfo struct {
-	Type  string `json:"type"`
-	Time  struct {
+	Type string `json:"type"`
+	Time struct {
 		Created   int64 `json:"created"`
 		Completed int64 `json:"completed"`
 	} `json:"time"`
@@ -51,6 +50,10 @@ type messageInfo struct {
 		Reasoning int `json:"reasoning"`
 	} `json:"tokens"`
 	Cost float64 `json:"cost"`
+}
+
+type respData struct {
+	Data []messageInfo `json:"data"`
 }
 
 // opencodeClient 封装对 OpenCode 服务端 REST API 的调用。
@@ -110,28 +113,22 @@ func (c *opencodeClient) promptAsync(sessionID string, parts []part, directory s
 	return c.doRaw(http.MethodPost, path, body)
 }
 
-// sessionIdle 检查会话是否空闲。OpenCode 无专用状态接口，
-// 以最新一条 assistant 消息带有 completed 时间作为完成信号。
-// 404（会话不存在）时返回 false，让 worker 继续等待。
+// sessionIdle 检查会话是否空闲
 func (c *opencodeClient) sessionIdle(sessionID string) bool {
-	var messages []messageInfo
-	if err := c.doJSON(http.MethodGet, "/api/session/"+sessionID+"/message", nil, &messages); err != nil {
-		return false
+	var resp map[string]any
+	if err := c.doJSON(http.MethodPost, "/api/experimental/session/"+sessionID+"/wait", nil, &resp); err != nil {
+		return true
 	}
-	for i := len(messages) - 1; i >= 0; i-- {
-		if messages[i].Type == "assistant" {
-			return messages[i].Time.Completed > 0
-		}
-	}
-	return false
+	return true
 }
 
 // messageStats 汇总会话所有消息的 tokens 与 cost。
 func (c *opencodeClient) messageStats(sessionID string) (tokens int, cost float64) {
-	var messages []messageInfo
-	if err := c.doJSON(http.MethodGet, "/api/session/"+sessionID+"/message", nil, &messages); err != nil {
+	var resp respData
+	if err := c.doJSON(http.MethodGet, "/api/session/"+sessionID+"/message", nil, &resp); err != nil {
 		return 0, 0
 	}
+	var messages = resp.Data
 	for _, m := range messages {
 		tokens += m.Tokens.Input + m.Tokens.Output + m.Tokens.Reasoning
 		cost += m.Cost
@@ -146,13 +143,17 @@ func (c *opencodeClient) doJSON(method, path string, body, out any) error {
 		return err
 	}
 	defer resp.Body.Close()
-	if err := checkStatus(resp); err != nil {
+	if err = checkStatus(resp); err != nil {
 		return err
 	}
 	if out == nil {
 		return nil
 	}
-	return json.NewDecoder(resp.Body).Decode(out)
+	bodyBytes, err := io.ReadAll(resp.Body)
+	if err != nil {
+		return err
+	}
+	return json.Unmarshal(bodyBytes, out)
 }
 
 // doRaw 发起请求并丢弃响应体（2xx 即成功）。
@@ -228,6 +229,3 @@ func mimeFromExt(path string) string {
 		return "image/png"
 	}
 }
-
-// nowMillis 返回当前 UTC epoch 毫秒，用于计算任务耗时。
-func nowMillis() int64 { return time.Now().UnixMilli() }

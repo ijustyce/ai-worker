@@ -15,7 +15,9 @@ vi.mock('@/api/workspaces', () => ({
   ),
 }))
 
-vi.mock('@/api/agent', () => ({
+vi.mock('@/api/agent', async (importOriginal) => ({
+  // 拆分逻辑保持真实实现，仅 mock 网络请求函数。
+  ...(await importOriginal<typeof import('@/api/agent')>()),
   listAgentProjects: vi.fn(() =>
     Promise.resolve([{ id: 1, name: '系统-开启新会话', path: 'system:new-session' }])
   ),
@@ -150,6 +152,7 @@ describe('TasksMutateDialog', () => {
     })
     expect(createAgentTask).toHaveBeenCalledWith({
       title: 'New task title',
+      description: 'New task title',
       status: 'in progress',
       projectId: 1,
     })
@@ -178,6 +181,7 @@ describe('TasksMutateDialog', () => {
     })
     expect(updateAgentTask).toHaveBeenCalledWith(MOCK_TASK.id, {
       title: MOCK_TASK.title,
+      description: MOCK_TASK.title,
       status: MOCK_TASK.status,
       projectId: MOCK_TASK.projectId,
     })

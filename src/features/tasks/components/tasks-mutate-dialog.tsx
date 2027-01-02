@@ -109,8 +109,14 @@ export function TasksMutateDialog({
   })
 
   const onSubmit = (data: TaskForm) => {
+    // 解析多行文本：第一行为标题，其余为描述
+    const lines = data.title.split('\n')
+    const title = lines[0]
+    const description = lines.slice(1).join('\n')
+
     const payload = {
-      title: data.title,
+      title,
+      description,
       status: data.status,
       priority: data.priority,
       dueDate: data.dueDate.toISOString(),

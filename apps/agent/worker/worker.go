@@ -24,7 +24,7 @@ const (
 	// pollInterval worker 轮询间隔。
 	pollInterval = 3 * time.Second
 	// idleTimeout 单个任务等待 OpenCode 会话完成的最长时间。
-	idleTimeout = 30 * time.Minute
+	idleTimeout = 300 * time.Minute
 )
 
 // errNotRunning 停止未运行的 worker 时返回。
@@ -178,19 +178,18 @@ func executeTask(client *opencodeClient, t taskEntity) (taskStats, error) {
 	if project.Path != "" {
 		directory = project.Path
 	}
+	if directory == "" {
+		return stats, errors.New("directory is empty")
+	}
 
 	// 系统项目：每个任务使用新会话，先关闭旧会话避免上下文暴涨。
 	sessionID := clientSessionID()
 	if t.ProjectID == systemProjectID {
 		if sessionID != "" {
-			client.deleteSession(sessionID)
+			sessionID = ""
+			// client.deleteSession(sessionID)
 		}
-		newID, err := client.createSession(t.Title, directory)
-		if err != nil {
-			return stats, err
-		}
-		sessionID = newID
-		setClientSessionID(sessionID)
+		return stats, nil
 	} else if sessionID == "" {
 		newID, err := client.createSession(t.Title, directory)
 		if err != nil {

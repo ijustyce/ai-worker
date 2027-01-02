@@ -5,7 +5,11 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from '@/i18n'
 import { toast } from 'sonner'
-import { createAgentTask, updateAgentTask } from '@/api/agent'
+import {
+  createAgentTask,
+  splitTitleDescription,
+  updateAgentTask,
+} from '@/api/agent'
 import {
   type AttachmentDTO,
   deleteAttachment,
@@ -159,8 +163,11 @@ export function TasksMutateDialog({
   const onSubmit = (data: TaskForm) => {
     // 所属项目下拉的 value 为 agent 项目 ID（字符串形式）。
     const projectId = Number(data.priority)
+    // 单行输入时标题与描述相同，多行输入时首行为标题、其余为描述。
+    const { title, description } = splitTitleDescription(data.title)
     const payload = {
-      title: data.title,
+      title,
+      description,
       status: data.status,
       projectId,
     }

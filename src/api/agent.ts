@@ -12,6 +12,8 @@ export type AgentTask = {
   id: number
   projectId: number
   title: string
+  /** 描述：多行输入时为首行之外的内容，单行输入时与标题相同。 */
+  description: string
   status: string
   /** 花费（美元），worker 执行完成后回写。 */
   cost: number
@@ -24,6 +26,19 @@ export type AgentTask = {
 }
 
 type DataResponse<T> = { data: T }
+
+/** 拆分用户输入为标题与描述：单行文本时两者相同，多行时首行为标题、其余为描述。 */
+export function splitTitleDescription(text: string): {
+  title: string
+  description: string
+} {
+  const newlineIndex = text.indexOf('\n')
+  if (newlineIndex === -1) return { title: text, description: text }
+  return {
+    title: text.slice(0, newlineIndex),
+    description: text.slice(newlineIndex + 1),
+  }
+}
 
 /** 列出当前用户当前工作区下的全部 agent 项目。 */
 export async function listAgentProjects(): Promise<AgentProject[]> {
@@ -77,6 +92,8 @@ export async function listAgentTasks(): Promise<AgentTask[]> {
 export async function createAgentTask(input: {
   projectId?: number
   title?: string
+  /** 后端要求同时提交标题与描述；页面单行输入时二者相同。 */
+  description?: string
   status?: string
 }): Promise<AgentTask> {
   const { data } = await apiClient.post<DataResponse<AgentTask>>(
@@ -89,7 +106,12 @@ export async function createAgentTask(input: {
 /** 部分更新 agent 任务。 */
 export async function updateAgentTask(
   id: number,
-  input: Partial<{ projectId: number; title: string; status: string }>
+  input: Partial<{
+    projectId: number
+    title: string
+    description: string
+    status: string
+  }>
 ): Promise<AgentTask> {
   const { data } = await apiClient.put<DataResponse<AgentTask>>(
     `/agent/tasks/${id}`,
