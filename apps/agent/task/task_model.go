@@ -5,6 +5,7 @@ import (
 	"net/http"
 	"strconv"
 	"sync"
+	"time"
 
 	"github.com/gin-gonic/gin"
 	"gorm.io/gorm"
@@ -15,13 +16,21 @@ import (
 
 // Task agent 任务，隶属于某个工作区、某个用户，可关联一个 agent 项目。
 // Status 取值与前端选项一致："to do" / "in progress" / "done" / "archived"。
+// worker 执行完成后回写 Cost/BeginAt/CompletedAt/Takes/Tokens/Speed。
 type Task struct {
-	ID          uint   `json:"id"`
-	SpaceID     uint   `json:"-" gorm:"not null;default:0;index"`
-	UserID      string `json:"-" gorm:"type:varchar(100);not null;index"`
-	ProjectID   uint   `json:"projectId" gorm:"not null;default:0;index"`
+	ID          uint       `json:"id"`
+	SpaceID     uint       `json:"-" gorm:"not null;default:0;index"`
+	UserID      string     `json:"-" gorm:"type:varchar(100);not null;index"`
+	ProjectID   uint       `json:"projectId" gorm:"not null;default:0;index"`
 	Title       string     `json:"title" gorm:"type:varchar(255);not null"`
-	Status      string `json:"status" gorm:"type:varchar(50);not null;default:'to do'"`
+	Status      string     `json:"status" gorm:"type:varchar(50);not null;default:'to do'"`
+	Sort        int        `json:"sort" gorm:"not null;default:0;index"`
+	Cost        float64    `json:"cost" gorm:"not null;default:0"`
+	BeginAt     *time.Time `json:"beginAt"`
+	CompletedAt *time.Time `json:"completedAt"`
+	Takes       float64    `json:"takes" gorm:"not null;default:0"`
+	Tokens      int        `json:"tokens" gorm:"not null;default:0"`
+	Speed       float64    `json:"speed" gorm:"not null;default:0"`
 }
 
 // TableName 使用独立的表，避免与待办（apps/task）的 Task 共享 tasks 表导致数据混叠。

@@ -24,7 +24,7 @@ func listTasks(c *gin.Context) {
 	tasks := []Task{}
 	if spaceID > 0 {
 		if err := db.Where("user_id = ? AND space_id = ?", system.CurrentUserID(c), spaceID).
-			Order("id").Find(&tasks).Error; err != nil {
+			Order("sort, id").Find(&tasks).Error; err != nil {
 			c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
 			return
 		}

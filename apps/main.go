@@ -3,7 +3,6 @@ package main
 import (
 	"embed"
 	"io/fs"
-	"log"
 	"net/http"
 	"os"
 	"strings"
@@ -14,6 +13,7 @@ import (
 	"ai-notes/attachment"
 	"ai-notes/blog"
 	"ai-notes/flow"
+	"ai-notes/loggers"
 	"ai-notes/note"
 	"ai-notes/share"
 	"ai-notes/space"
@@ -28,9 +28,15 @@ var frontendAssets embed.FS
 func main() {
 	r := gin.Default()
 
+	logger, err := loggers.GetLogger("app")
+	if err != nil {
+		panic(err)
+	}
+
 	frontendFS, err := fs.Sub(frontendAssets, "dist")
 	if err != nil {
-		log.Fatal(err)
+		logger.Err(err).Msg("error while set up dist")
+		panic(err)
 	}
 	fileServer := http.FileServer(http.FS(frontendFS))
 
@@ -78,8 +84,11 @@ func main() {
 		addr = ":18080"
 	}
 
-	log.Printf("server listening on %s", addr)
+	defer loggers.OnStop()
+
+	logger.Info().Str("addr", addr).Msg("start server now")
 	if err := r.Run(addr); err != nil {
-		log.Fatal(err)
+		logger.Err(err).Str("addr", addr).Msg("listen failed")
+		panic(err)
 	}
 }

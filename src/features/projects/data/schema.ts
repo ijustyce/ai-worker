@@ -7,6 +7,13 @@ export const taskSchema = z.object({
   projectId: z.number().nullish().default(0),
   title: z.string(),
   status: z.string(),
+  // worker 执行统计，仅在任务完成后有值；缺省为 0。
+  cost: z.number().default(0),
+  takes: z.number().default(0),
+  speed: z.number().default(0),
+  tokens: z.number().default(0),
+  // 列表排序值，由上移/下移接口维护。
+  sort: z.number().default(0),
 })
 
 export type Task = z.infer<typeof taskSchema>

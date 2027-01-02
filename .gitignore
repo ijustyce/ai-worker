@@ -33,6 +33,7 @@ ai_notes.db
 
 # Data directory
 /apps/data/
+/apps/logs/
 
 # Test coverage
 /coverage

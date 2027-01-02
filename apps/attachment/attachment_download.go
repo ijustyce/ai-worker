@@ -50,15 +50,20 @@ func downloadAttachment(c *gin.Context) {
 	c.File(storedPath)
 }
 
-// downloadThumbnail 按 ID 返回附件缩略图；无缩略图时返回 404。
+// downloadThumbnail 按 ID 返回附件缩略图。缺失缩略图时若原图为图片则即时补生成；
+// 非图片或生成失败返回 404。
 func downloadThumbnail(c *gin.Context) {
 	a, ok := findAttachment(c)
 	if !ok {
 		return
 	}
 	if a.ThumbnailFilename == "" {
-		c.JSON(http.StatusNotFound, gin.H{"error": "no thumbnail"})
-		return
+		if thumb, generated := ensureThumbnail(a); generated {
+			a.ThumbnailFilename = thumb
+		} else {
+			c.JSON(http.StatusNotFound, gin.H{"error": "no thumbnail"})
+			return
+		}
 	}
 	storedPath := filepath.Join(storageDir(), filepath.FromSlash(a.ThumbnailFilename))
 	if _, err := os.Stat(storedPath); err != nil {
@@ -66,4 +71,26 @@ func downloadThumbnail(c *gin.Context) {
 		return
 	}
 	c.File(storedPath)
+}
+
+// ensureThumbnail 为图片类附件补生成缩略图并更新记录；返回相对文件名与是否成功。
+// 非图片类型、原文件缺失或生成失败时返回 ("", false)。
+func ensureThumbnail(a Attachment) (string, bool) {
+	if !thumbnailTypes[a.Type] {
+		return "", false
+	}
+	db, err := getDB()
+	if err != nil {
+		return "", false
+	}
+	srcPath := filepath.Join(storageDir(), filepath.FromSlash(a.Filename))
+	if _, err := os.Stat(srcPath); err != nil {
+		return "", false
+	}
+	thumbRel := thumbFilename(a.Filename)
+	if err := saveThumbnail(srcPath, filepath.Join(storageDir(), filepath.FromSlash(thumbRel))); err != nil {
+		return "", false
+	}
+	db.Model(&Attachment{}).Where("id = ?", a.ID).Update("thumbnail_filename", thumbRel)
+	return thumbRel, true
 }

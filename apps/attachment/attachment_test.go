@@ -311,3 +311,39 @@ func TestUploadAndDelete(t *testing.T) {
 		t.Fatalf("filter by refId: got %d attachments", len(list.Data))
 	}
 }
+
+// TestPngThumbnailRegression 回归：PNG 附件必须生成缩略图，
+// 且 GET /attachments/:id/thumbnail 返回 JPEG 内容（曾因未注册 PNG 解码器而 404）。
+func TestPngThumbnailRegression(t *testing.T) {
+	r := setupRouter(t)
+
+	doJSON(t, r, http.MethodPost, "/api/space/workspaces", map[string]string{"name": "alpha"})
+	doJSON(t, r, http.MethodPut, "/api/space/current", map[string]uint{"id": 1})
+
+	w := uploadFile(t, r, "photo.png", "")
+	if w.Code != http.StatusCreated {
+		t.Fatalf("upload png: status = %d", w.Code)
+	}
+	var resp struct {
+		Data Attachment `json:"data"`
+	}
+	_ = json.Unmarshal(w.Body.Bytes(), &resp)
+	if !thumbPattern.MatchString(resp.Data.ThumbnailFilename) {
+		t.Fatalf("png upload: thumbnailFilename = %q, want yyyyMM/xxxx.thumb.jpg", resp.Data.ThumbnailFilename)
+	}
+
+	w = doJSON(t, r, http.MethodGet, "/api/attachment/attachments/1/thumbnail", nil)
+	if w.Code != http.StatusOK {
+		t.Fatalf("thumbnail: status = %d, body = %s", w.Code, w.Body.String())
+	}
+	img, format, err := image.Decode(w.Body)
+	if err != nil {
+		t.Fatalf("decode thumbnail response: %v", err)
+	}
+	if format != "jpeg" {
+		t.Fatalf("thumbnail format = %q, want jpeg", format)
+	}
+	if b := img.Bounds(); b.Dx() > ThumbnailSize || b.Dy() > ThumbnailSize {
+		t.Fatalf("thumbnail bounds = %v, want <= %d", b, ThumbnailSize)
+	}
+}

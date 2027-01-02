@@ -6,10 +6,12 @@ import (
 
 	"ai-notes/agent/project"
 	"ai-notes/agent/task"
+	"ai-notes/agent/worker"
 )
 
 // Handler 在给定路由组下注册 agent 项目的增删改查接口。
 func Handler(engine *gin.RouterGroup) {
 	project.Handler(engine.Group("/projects"))
 	task.Handler(engine.Group("/tasks"))
+	worker.Handler(engine.Group("/worker"))
 }

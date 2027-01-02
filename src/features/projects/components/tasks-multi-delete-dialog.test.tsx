@@ -14,6 +14,7 @@ vi.mock('@/api/agent', () => ({
   listAgentTasks: vi.fn(),
   createAgentTask: vi.fn(),
   updateAgentTask: vi.fn(),
+  moveAgentTask: vi.fn(),
   deleteAgentTask: vi.fn(() => Promise.resolve({})),
 }))
 

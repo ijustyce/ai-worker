@@ -9,5 +9,6 @@ func Handler(engine *gin.RouterGroup) {
 	engine.GET("", listTasks)
 	engine.POST("", createTask)
 	engine.PUT("/:id", updateTask)
+	engine.POST("/:id/move", moveTask)
 	engine.DELETE("/:id", deleteTask)
 }

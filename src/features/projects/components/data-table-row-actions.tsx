@@ -1,6 +1,6 @@
 import { DotsHorizontalIcon } from '@radix-ui/react-icons'
 import { type Row } from '@tanstack/react-table'
-import { Archive, Trash2 } from 'lucide-react'
+import { Archive, ArrowDown, ArrowUp, Trash2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -24,7 +24,9 @@ export function DataTableRowActions<TData>({
   const { t } = useTranslation('projects')
   const task = taskSchema.parse(row.original)
 
-  const { setOpen, setCurrentRow, archiveTask } = useTasks()
+  const { setOpen, setCurrentRow, archiveTask, moveTask, tasks } = useTasks()
+
+  const taskIndex = tasks.findIndex((item) => item.id === task.id)
 
   return (
     <DropdownMenu modal={false}>
@@ -47,7 +49,24 @@ export function DataTableRowActions<TData>({
           {t('rowActions.edit')}
         </DropdownMenuItem>
         <DropdownMenuItem disabled>{t('rowActions.copy')}</DropdownMenuItem>
-        <DropdownMenuItem disabled>{t('rowActions.favorite')}</DropdownMenuItem>
+        <DropdownMenuItem
+          disabled={taskIndex <= 0}
+          onClick={() => moveTask(task.id, 'up')}
+        >
+          {t('rowActions.moveUp')}
+          <DropdownMenuShortcut>
+            <ArrowUp size={16} />
+          </DropdownMenuShortcut>
+        </DropdownMenuItem>
+        <DropdownMenuItem
+          disabled={taskIndex < 0 || taskIndex >= tasks.length - 1}
+          onClick={() => moveTask(task.id, 'down')}
+        >
+          {t('rowActions.moveDown')}
+          <DropdownMenuShortcut>
+            <ArrowDown size={16} />
+          </DropdownMenuShortcut>
+        </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem
           disabled={task.status === 'archived'}

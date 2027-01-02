@@ -24,6 +24,7 @@ vi.mock('@/api/agent', () => ({
   listAgentTasks: vi.fn(() => Promise.resolve([])),
   createAgentTask: vi.fn(() => Promise.resolve({})),
   updateAgentTask: vi.fn(() => Promise.resolve({})),
+  moveAgentTask: vi.fn(() => Promise.resolve({})),
   deleteAgentTask: vi.fn(() => Promise.resolve({})),
 }))
 
@@ -44,7 +45,7 @@ const MOCK_TASK = {
   projectId: 1,
   title: 'Existing task',
   status: 'in progress',
-} as const satisfies Task
+} as const as Task
 
 describe('TasksMutateDialog', () => {
   beforeEach(() => vi.clearAllMocks())

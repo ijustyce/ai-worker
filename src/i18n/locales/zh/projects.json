@@ -53,7 +53,8 @@
     "openMenu": "打开菜单",
     "edit": "编辑",
     "copy": "复制",
-    "favorite": "收藏",
+    "moveUp": "上移",
+    "moveDown": "下移",
     "label": "标签",
     "archive": "归档",
     "delete": "删除"
@@ -107,6 +108,27 @@
     "confirm": "删除",
     "deleted": "任务已删除。",
     "deleteFailed": "删除任务失败。"
+  },
+  "stats": {
+    "doneTitle": "执行统计",
+    "takes": "耗时",
+    "cost": "花费",
+    "speed": "速率（tokens/秒）",
+    "tokens": "总 tokens"
+  },
+  "worker": {
+    "button": "Agent 任务",
+    "title": "Agent 任务 Worker",
+    "loading": "正在加载 worker 状态...",
+    "loadFailed": "获取 worker 状态失败。",
+    "running": "Worker 正在运行，将从任务表拉取待办任务并发送给 OpenCode 桌面客户端执行。",
+    "stoppedText": "Worker 未运行，可点击启动按钮开始执行任务。",
+    "start": "启动任务",
+    "stop": "停止任务",
+    "started": "Worker 已启动。",
+    "stopped": "Worker 已停止。",
+    "startFailed": "启动 worker 失败。",
+    "stopFailed": "停止 worker 失败。"
   },
   "toast": {
     "created": "任务已创建。",

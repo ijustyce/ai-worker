@@ -3,6 +3,7 @@ package task
 import (
 	"bytes"
 	"encoding/json"
+	"fmt"
 	"net/http"
 	"net/http/httptest"
 	"path/filepath"
@@ -173,5 +174,94 @@ func TestTaskCRUD(t *testing.T) {
 	}
 	if len(list.Data) != 1 {
 		t.Fatalf("list after delete: expected 1 task, got %d", len(list.Data))
+	}
+
+	// 上移/下移排序（新建工作区与三条任务；dbOnce 在测试间共享，工作区名需唯一）
+	w = doJSON(t, r, http.MethodPost, "/api/space/workspaces", map[string]string{"name": "move-ws"})
+	moveSpaceID := uint(decodeData(t, w)["id"].(float64))
+	w = doJSON(t, r, http.MethodPut, "/api/space/current", map[string]uint{"id": moveSpaceID})
+	if w.Code != http.StatusOK {
+		t.Fatalf("select move space: status = %d", w.Code)
+	}
+	for i := 1; i <= 3; i++ {
+		w = doJSON(t, r, http.MethodPost, "/api/agent/tasks", map[string]any{
+			"title": fmt.Sprintf("task %d", i),
+		})
+		if w.Code != http.StatusCreated {
+			t.Fatalf("create task %d: status = %d", i, w.Code)
+		}
+	}
+
+	listIDs := func() []float64 {
+		w := doJSON(t, r, http.MethodGet, "/api/agent/tasks", nil)
+		if w.Code != http.StatusOK {
+			t.Fatalf("list: status = %d, body = %s", w.Code, w.Body.String())
+		}
+		var resp struct {
+			Data []map[string]any `json:"data"`
+		}
+		if err := json.Unmarshal(w.Body.Bytes(), &resp); err != nil {
+			t.Fatalf("decode list: %v", err)
+		}
+		ids := make([]float64, 0, len(resp.Data))
+		for _, item := range resp.Data {
+			ids = append(ids, item["id"].(float64))
+		}
+		return ids
+	}
+
+	// 初始顺序：按创建顺序
+	initial := listIDs()
+	if len(initial) != 3 {
+		t.Fatalf("initial order: %v", initial)
+	}
+
+	// 非法 direction → 400
+	w = doJSON(t, r, http.MethodPost, "/api/agent/tasks/2/move", map[string]any{"direction": "left"})
+	if w.Code != http.StatusBadRequest {
+		t.Fatalf("invalid direction: status = %d", w.Code)
+	}
+
+	// 末条上移 → 与倒数第二条交换
+	w = doJSON(t, r, http.MethodPost, fmt.Sprintf("/api/agent/tasks/%v/move", uint(initial[2])), map[string]any{"direction": "up"})
+	if w.Code != http.StatusOK {
+		t.Fatalf("move up: status = %d, body = %s", w.Code, w.Body.String())
+	}
+	if got := listIDs(); got[0] != initial[0] || got[1] != initial[2] || got[2] != initial[1] {
+		t.Fatalf("after move up: %v", got)
+	}
+
+	// 首条上移（已在首位，不改动）
+	w = doJSON(t, r, http.MethodPost, fmt.Sprintf("/api/agent/tasks/%v/move", uint(initial[0])), map[string]any{"direction": "up"})
+	if w.Code != http.StatusOK {
+		t.Fatalf("move up first: status = %d", w.Code)
+	}
+	if got := listIDs(); got[0] != initial[0] || got[1] != initial[2] || got[2] != initial[1] {
+		t.Fatalf("move up first unchanged: %v", got)
+	}
+
+	// 当前末条下移（已在末位，不改动）
+	last := listIDs()[2]
+	w = doJSON(t, r, http.MethodPost, fmt.Sprintf("/api/agent/tasks/%v/move", uint(last)), map[string]any{"direction": "down"})
+	if w.Code != http.StatusOK {
+		t.Fatalf("move down last: status = %d", w.Code)
+	}
+	if got := listIDs(); got[0] != initial[0] || got[1] != initial[2] || got[2] != initial[1] {
+		t.Fatalf("move down last unchanged: %v", got)
+	}
+
+	// 中间一条上移，回到初始顺序
+	w = doJSON(t, r, http.MethodPost, fmt.Sprintf("/api/agent/tasks/%v/move", uint(initial[1])), map[string]any{"direction": "up"})
+	if w.Code != http.StatusOK {
+		t.Fatalf("move back: status = %d", w.Code)
+	}
+	if got := listIDs(); got[0] != initial[0] || got[1] != initial[1] || got[2] != initial[2] {
+		t.Fatalf("after move back: %v", got)
+	}
+
+	// 不存在的任务 → 404
+	w = doJSON(t, r, http.MethodPost, "/api/agent/tasks/999999/move", map[string]any{"direction": "up"})
+	if w.Code != http.StatusNotFound {
+		t.Fatalf("move missing: status = %d", w.Code)
 	}
 }

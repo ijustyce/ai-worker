@@ -53,7 +53,8 @@
     "openMenu": "Open menu",
     "edit": "Edit",
     "copy": "Copy",
-    "favorite": "Favorite",
+    "moveUp": "Move up",
+    "moveDown": "Move down",
     "label": "Label",
     "archive": "Archive",
     "delete": "Delete"
@@ -112,6 +113,27 @@
     "confirm": "Delete",
     "deleted": "The task has been deleted.",
     "deleteFailed": "Failed to delete task."
+  },
+  "stats": {
+    "doneTitle": "Execution Stats",
+    "takes": "Duration",
+    "cost": "Cost",
+    "speed": "Speed (tokens/s)",
+    "tokens": "Total tokens"
+  },
+  "worker": {
+    "button": "Agent Tasks",
+    "title": "Agent Worker",
+    "loading": "Loading worker status...",
+    "loadFailed": "Failed to get worker status.",
+    "running": "Worker is running, pulling to-do tasks from the task table and sending them to the OpenCode desktop client.",
+    "stoppedText": "Worker is not running. Click start to begin processing tasks.",
+    "start": "Start",
+    "stop": "Stop",
+    "started": "Worker started.",
+    "stopped": "Worker stopped.",
+    "startFailed": "Failed to start worker.",
+    "stopFailed": "Failed to stop worker."
   },
   "toast": {
     "created": "Task created.",

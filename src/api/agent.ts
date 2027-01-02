@@ -13,6 +13,14 @@ export type AgentTask = {
   projectId: number
   title: string
   status: string
+  /** 花费（美元），worker 执行完成后回写。 */
+  cost: number
+  /** 耗时（秒），worker 执行完成后回写。 */
+  takes: number
+  /** token 速率（tokens/秒），worker 执行完成后回写。 */
+  speed: number
+  /** 总 token 占用，worker 执行完成后回写。 */
+  tokens: number
 }
 
 type DataResponse<T> = { data: T }
@@ -96,4 +104,40 @@ export async function deleteAgentTask(id: number): Promise<{ id: number }> {
     `/agent/tasks/${id}`
   )
   return data.data
+}
+
+/** 将 agent 任务在列表中上移或下移一位，返回移动后的任务。 */
+export async function moveAgentTask(
+  id: number,
+  direction: 'up' | 'down'
+): Promise<AgentTask> {
+  const { data } = await apiClient.post<DataResponse<AgentTask>>(
+    `/agent/tasks/${id}/move`,
+    { direction }
+  )
+  return data.data
+}
+
+/** worker 运行状态；与后端 agent/worker 的 status 接口对应。 */
+export type WorkerStatus = {
+  running: boolean
+  pending: number
+}
+
+/** 查询 agent worker 运行状态。 */
+export async function getWorkerStatus(): Promise<WorkerStatus> {
+  const { data } = await apiClient.get<DataResponse<WorkerStatus>>(
+    '/agent/worker/status'
+  )
+  return data.data
+}
+
+/** 启动 agent worker；已在运行时后端返回 409。 */
+export async function startWorker(): Promise<void> {
+  await apiClient.post('/agent/worker/start', {})
+}
+
+/** 停止 agent worker；force 为 true 时立即中断当前任务。 */
+export async function stopWorker(force: boolean): Promise<void> {
+  await apiClient.post('/agent/worker/stop', { force })
 }

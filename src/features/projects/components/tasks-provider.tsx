@@ -5,6 +5,7 @@ import {
   deleteAgentProject,
   listAgentProjects,
   listAgentTasks,
+  moveAgentTask,
   updateAgentTask,
 } from '@/api/agent'
 import { getCurrentWorkspace } from '@/api/workspaces'
@@ -35,6 +36,8 @@ type TasksContextType = {
   isLoading: boolean
   updateTask: (id: number, updates: Partial<Task>) => void
   archiveTask: (id: number) => void
+  /** 将任务在列表中上移/下移一位（后端持久化排序）。 */
+  moveTask: (id: number, direction: 'up' | 'down') => void
   /** 所属项目选项（由后端 agent project 接口提供，含系统预留项目）。 */
   projects: ProjectOption[]
   /** 新增用户项目（后端持久化）。 */
@@ -115,6 +118,15 @@ export function TasksProvider({ children }: { children: React.ReactNode }) {
 
   const archiveTask = (id: number) => updateTask(id, { status: 'archived' })
 
+  const moveMutation = useMutation({
+    mutationFn: ({ id, direction }: { id: number; direction: 'up' | 'down' }) =>
+      moveAgentTask(id, direction),
+    onSuccess: invalidate,
+  })
+
+  const moveTask = (id: number, direction: 'up' | 'down') =>
+    moveMutation.mutate({ id, direction })
+
   // 所属项目：由后端 agent project 接口返回（含系统预留项目），按接口顺序展示。
   const { data: createdProjects = [] } = useQuery({
     queryKey: [...tasksQueryKey, 'agent-projects', workspaceId],
@@ -183,6 +195,7 @@ export function TasksProvider({ children }: { children: React.ReactNode }) {
         isLoading,
         updateTask,
         archiveTask,
+        moveTask,
         projects,
         addProject,
         deleteProject,
