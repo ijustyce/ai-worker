@@ -148,6 +148,7 @@
     "attachments": "附件",
     "label": "标签",
     "project": "所属项目",
+    "newSession": "新会话执行",
     "close": "关闭",
     "save": "保存更改",
     "noWorkspace": "保存任务前，请先在侧边栏选择或创建工作区。",

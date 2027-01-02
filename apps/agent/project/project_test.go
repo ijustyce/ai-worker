@@ -95,7 +95,7 @@ func TestProjectCRUD(t *testing.T) {
 		t.Fatalf("select space: status = %d", w.Code)
 	}
 
-	// 创建项目：name/path（id 从 100 开始）
+	// 创建项目：name/path（id 由数据库自增生成）
 	w = doJSON(t, r, http.MethodPost, "/api/agent/projects", map[string]string{
 		"name": "demo",
 		"path": "/home/demo",
@@ -109,8 +109,8 @@ func TestProjectCRUD(t *testing.T) {
 	}
 	projectID := uint(created["id"].(float64))
 	_ = projectID
-	if projectID < reservedIDLimit {
-		t.Fatalf("create: expected id >= %d, got %v", reservedIDLimit, created["id"])
+	if projectID == 0 {
+		t.Fatalf("create: expected non-zero id, got %v", created["id"])
 	}
 
 	// 校验：空名称 → 400
@@ -119,7 +119,7 @@ func TestProjectCRUD(t *testing.T) {
 		t.Fatalf("blank name: status = %d", w.Code)
 	}
 
-	// 创建第二个项目后列表返回系统预留项目 + 用户项目
+	// 创建第二个项目后列表返回用户项目
 	w = doJSON(t, r, http.MethodPost, "/api/agent/projects", map[string]string{
 		"name": "second",
 		"path": "/home/second",
@@ -134,8 +134,8 @@ func TestProjectCRUD(t *testing.T) {
 	if err := json.Unmarshal(w.Body.Bytes(), &list); err != nil {
 		t.Fatalf("decode list: %v", err)
 	}
-	if len(list.Data) != 3 {
-		t.Fatalf("list: expected 3 projects (system + demo + second), got %d", len(list.Data))
+	if len(list.Data) != 2 {
+		t.Fatalf("list: expected 2 projects (demo + second), got %d", len(list.Data))
 	}
 
 	// 部分更新：仅改 path
@@ -158,7 +158,7 @@ func TestProjectCRUD(t *testing.T) {
 		t.Fatalf("update missing: status = %d", w.Code)
 	}
 
-	// 用户隔离：其他用户看不到用户项目（但内置系统项目仍可见）
+	// 用户隔离：其他用户看不到用户项目
 	w = doJSONUser(t, r, http.MethodGet, "/api/agent/projects", nil, "other")
 	var otherList struct {
 		Data []map[string]any `json:"data"`
@@ -166,8 +166,8 @@ func TestProjectCRUD(t *testing.T) {
 	if err := json.Unmarshal(w.Body.Bytes(), &otherList); err != nil {
 		t.Fatalf("decode other list: %v", err)
 	}
-	if len(otherList.Data) != 1 {
-		t.Fatalf("other user list: expected 1 project, got %d", len(otherList.Data))
+	if len(otherList.Data) != 0 {
+		t.Fatalf("other user list: expected 0 projects, got %d", len(otherList.Data))
 	}
 	w = doJSONUser(t, r, http.MethodPut, fmt.Sprintf("/api/agent/projects/%d", projectID), map[string]string{"name": "x"}, "other")
 	if w.Code != http.StatusNotFound {
@@ -178,10 +178,10 @@ func TestProjectCRUD(t *testing.T) {
 		t.Fatalf("other user delete: status = %d", w.Code)
 	}
 
-	// 系统预留项目内置返回（id < 100）且不可删除
-	w = doJSON(t, r, http.MethodDelete, "/api/agent/projects/1", nil)
+	// 不存在的项目删除 → 404
+	w = doJSON(t, r, http.MethodDelete, "/api/agent/projects/999", nil)
 	if w.Code != http.StatusNotFound {
-		t.Fatalf("delete system project: status = %d, body = %s", w.Code, w.Body.String())
+		t.Fatalf("delete missing: status = %d, body = %s", w.Code, w.Body.String())
 	}
 
 	// 用户项目可删除
@@ -197,7 +197,7 @@ func TestProjectCRUD(t *testing.T) {
 	if err := json.Unmarshal(w.Body.Bytes(), &list); err != nil {
 		t.Fatalf("decode list: %v", err)
 	}
-	if len(list.Data) != 2 {
-		t.Fatalf("list after delete: expected 2 projects, got %d", len(list.Data))
+	if len(list.Data) != 1 {
+		t.Fatalf("list after delete: expected 1 project, got %d", len(list.Data))
 	}
 }

@@ -25,6 +25,8 @@ type Task struct {
 	Title       string     `json:"title" gorm:"type:varchar(255);not null"`
 	Description string     `json:"description" gorm:"type:text"`
 	Status      string     `json:"status" gorm:"type:varchar(50);not null;default:'to do'"`
+	// NewSession 为 true 时任务在新会话中执行，默认为 false。
+	NewSession bool       `json:"newSession" gorm:"not null;default:false"`
 	Sort        int        `json:"sort" gorm:"not null;default:0;index"`
 	Cost        float64    `json:"cost" gorm:"not null;default:0"`
 	BeginAt     *time.Time `json:"beginAt"`

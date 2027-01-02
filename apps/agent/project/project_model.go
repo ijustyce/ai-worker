@@ -23,31 +23,6 @@ type Project struct {
 	Path    string `json:"path" gorm:"type:varchar(500);not null;default:''"`
 }
 
-const (
-	// reservedIDLimit 预留 ID 上限：id 从 100 开始，前 100 个 id 预留给系统项目。
-	reservedIDLimit = 100
-	// systemProjectName 系统预留项目名称（开启新会话）。
-	systemProjectName = "系统-开启新会话"
-	// systemProjectPath 系统预留项目路径。
-	systemProjectPath = "system:new-session"
-)
-
-// nextUserProjectID 返回当前用户+工作区下一个用户项目的 ID，保证 >= reservedIDLimit。
-func nextUserProjectID(tx *gorm.DB, userID string, spaceID uint) (uint, error) {
-	var maxID uint
-	if err := tx.Model(&Project{}).Where("user_id = ? AND space_id = ?", userID, spaceID).
-		Select("COALESCE(MAX(id), 0)").Scan(&maxID).Error; err != nil {
-		return 0, err
-	}
-	if maxID < reservedIDLimit {
-		return reservedIDLimit, nil
-	}
-	return maxID + 1, nil
-}
-
-// systemProjectID 系统预留项目的 ID（内置，不写入数据库，仅在列表返回时追加）。
-const systemProjectID = 1
-
 var (
 	dbOnce sync.Once
 	db     *gorm.DB

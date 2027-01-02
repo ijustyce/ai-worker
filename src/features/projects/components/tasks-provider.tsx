@@ -11,14 +11,13 @@ import {
 import { getCurrentWorkspace } from '@/api/workspaces'
 import useDialogState from '@/hooks/use-dialog-state'
 import { type Task, taskSchema } from '../data/schema'
-import { isReservedId } from './task-tag-select'
 
 /** 任务列表查询键前缀；实际键含当前工作区 ID，切换工作区即自动重新拉取。
  * 注意：必须与待办页（features/tasks）的查询键区分开——两页结构不同
  * （项目页任务无 dueDate），若共用同一键会在客户端切换路由时互相污染缓存。 */
 export const tasksQueryKey = ['agent-tasks'] as const
 
-/** 所属项目选项：label 为展示名，value 为项目 ID（"system" 表示系统项），path 为完整路径（悬停提示）。 */
+/** 所属项目选项：label 为展示名，value 为项目 ID，path 为完整路径（悬停提示）。 */
 export type ProjectOption = {
   label: string
   value: string
@@ -38,13 +37,13 @@ type TasksContextType = {
   archiveTask: (id: number) => void
   /** 将任务在列表中上移/下移一位（后端持久化排序）。 */
   moveTask: (id: number, direction: 'up' | 'down') => void
-  /** 所属项目选项（由后端 agent project 接口提供，含系统预留项目）。 */
+  /** 所属项目选项（由后端 agent project 接口提供）。 */
   projects: ProjectOption[]
   /** 新增用户项目（后端持久化）。 */
   addProject: (name: string, path: string) => void
-  /** 删除用户项目（id >= 100 的用户项目才可删除）。 */
+  /** 删除用户项目（后端持久化）。 */
   deleteProject: (id: number) => void
-  /** 调整用户项目顺序（系统预留项目固定在最前，不可参与排序）。 */
+  /** 调整用户项目顺序。 */
   reorderProjects: (from: number, to: number) => void
 }
 
@@ -127,7 +126,7 @@ export function TasksProvider({ children }: { children: React.ReactNode }) {
   const moveTask = (id: number, direction: 'up' | 'down') =>
     moveMutation.mutate({ id, direction })
 
-  // 所属项目：由后端 agent project 接口返回（含系统预留项目），按接口顺序展示。
+  // 所属项目：由后端 agent project 接口返回，按本地持久化顺序展示。
   const { data: createdProjects = [] } = useQuery({
     queryKey: [...tasksQueryKey, 'agent-projects', workspaceId],
     queryFn: listAgentProjects,
@@ -145,7 +144,6 @@ export function TasksProvider({ children }: { children: React.ReactNode }) {
   }
 
   const deleteProject = (id: number) => {
-    if (isReservedId(id)) return
     deleteAgentProject(id)
       .then(() =>
         queryClient.invalidateQueries({
@@ -165,16 +163,13 @@ export function TasksProvider({ children }: { children: React.ReactNode }) {
       value: String(id),
       path,
     }))
-    const reserved = list.filter((p) => isReservedId(Number(p.value)))
-    const userProjects = list.filter((p) => !isReservedId(Number(p.value)))
-    // 已保存的顺序优先；顺序失效的（已删除）忽略，新增的项目追加在后。
-    const ordered = [...userProjects].sort((a, b) => {
+    const ordered = [...list].sort((a, b) => {
       const ai = projectOrder.indexOf(Number(a.value))
       const bi = projectOrder.indexOf(Number(b.value))
       if (ai === -1 || bi === -1) return ai - bi
       return ai - bi
     })
-    return [...reserved, ...ordered]
+    return ordered
   }, [createdProjects, projectOrder])
 
   const reorderProjects = (from: number, to: number) => {

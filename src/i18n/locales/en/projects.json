@@ -153,6 +153,7 @@
     "attachments": "Attachments",
     "label": "Label",
     "project": "Project",
+    "newSession": "Execute in new session",
     "close": "Close",
     "save": "Save changes",
     "noWorkspace": "Select or create a workspace from the sidebar before saving tasks.",

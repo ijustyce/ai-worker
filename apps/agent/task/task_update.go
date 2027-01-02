@@ -19,6 +19,7 @@ func updateTask(c *gin.Context) {
 		Title       *string `json:"title"`
 		Description *string `json:"description"`
 		Status      *string `json:"status"`
+		NewSession  *bool   `json:"newSession"`
 	}
 	if err := c.ShouldBindJSON(&req); err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{"error": "invalid request body"})
@@ -50,6 +51,9 @@ func updateTask(c *gin.Context) {
 	}
 	if req.Status != nil {
 		t.Status = *req.Status
+	}
+	if req.NewSession != nil {
+		t.NewSession = *req.NewSession
 	}
 	if err := db.Save(&t).Error; err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})

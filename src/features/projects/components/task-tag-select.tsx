@@ -13,9 +13,6 @@ export type TaskTagOption = {
   className?: string
 }
 
-// isReservedId 系统预留项目 id < 100。
-export const isReservedId = (id: number) => id < 100
-
 type TaskTagSelectProps = {
   value: string
   options: TaskTagOption[]

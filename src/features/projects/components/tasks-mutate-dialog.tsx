@@ -36,6 +36,7 @@ import {
   FormMessage,
 } from '@/components/ui/form'
 import { Textarea } from '@/components/ui/textarea'
+import { Switch } from '@/components/ui/switch'
 import { SelectDropdown } from '@/components/select-dropdown'
 import { AttachmentUpload } from '@/features/attachments/components/attachment-upload'
 import { getStatuses, type TranslateFn } from '../data/data'
@@ -53,6 +54,7 @@ const buildFormSchema = (t: TranslateFn) =>
     title: z.string().min(1, t('dialog.validation.titleRequired')),
     status: z.string().min(1, t('dialog.validation.statusRequired')),
     priority: z.string().min(1, t('dialog.validation.priorityRequired')),
+    newSession: z.boolean(),
   })
 
 export function TasksMutateDialog({
@@ -106,11 +108,13 @@ export function TasksMutateDialog({
             : currentRow.title,
           status: currentRow.status,
           priority: String(currentRow.projectId),
+          newSession: currentRow.newSession,
         }
       : {
           title: '',
           status: 'to do',
           priority: projects[0]?.value ?? '',
+          newSession: false,
         },
   })
 
@@ -173,6 +177,7 @@ export function TasksMutateDialog({
       description,
       status: data.status,
       projectId,
+      newSession: data.newSession,
     }
     if (currentRow) {
       updateMutation.mutate(payload)
@@ -284,6 +289,21 @@ export function TasksMutateDialog({
                 )}
               />
             </div>
+            <FormField
+              control={form.control}
+              name='newSession'
+              render={({ field }) => (
+                <FormItem className='flex flex-row items-center justify-between rounded-lg border p-3'>
+                  <FormLabel>{t('dialog.newSession')}</FormLabel>
+                  <FormControl>
+                    <Switch
+                      checked={field.value}
+                      onCheckedChange={field.onChange}
+                    />
+                  </FormControl>
+                </FormItem>
+              )}
+            />
           </form>
         </Form>
         <DialogFooter className='gap-2'>

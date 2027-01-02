@@ -19,7 +19,7 @@ func deleteProject(c *gin.Context) {
 		c.JSON(http.StatusServiceUnavailable, gin.H{"error": err.Error()})
 		return
 	}
-	res := db.Where("id = ? AND user_id = ? AND id >= ?", id, system.CurrentUserID(c), reservedIDLimit).Delete(&Project{})
+	res := db.Where("id = ? AND user_id = ?", id, system.CurrentUserID(c)).Delete(&Project{})
 	if res.Error != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": res.Error.Error()})
 		return

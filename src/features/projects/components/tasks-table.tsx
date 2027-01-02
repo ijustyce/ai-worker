@@ -137,7 +137,7 @@ export function TasksTable({ data }: DataTableProps) {
             options: projects,
             createLabel: t('createProject.dialogTitle'),
             onCreate: () => setCreateDialogOpen(true),
-            reorderFrom: projects.findIndex((p) => p.value !== '0'),
+            reorderFrom: 0,
             onReorder: reorderProjects,
             onDelete: (index) =>
               deleteProject(Number(projects[index].value)),

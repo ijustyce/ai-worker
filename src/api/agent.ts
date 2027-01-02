@@ -15,6 +15,8 @@ export type AgentTask = {
   /** 描述：多行输入时为首行外的内容，单行输入时为空。 */
   description: string
   status: string
+  /** 是否在新会话中执行，默认为 false。 */
+  newSession: boolean
   /** 花费（美元），worker 执行完成后回写。 */
   cost: number
   /** 耗时（秒），worker 执行完成后回写。 */
@@ -95,6 +97,8 @@ export async function createAgentTask(input: {
   /** 后端要求同时提交标题与描述；页面单行输入时二者相同。 */
   description?: string
   status?: string
+  /** 是否在新会话中执行，缺省为 false。 */
+  newSession?: boolean
 }): Promise<AgentTask> {
   const { data } = await apiClient.post<DataResponse<AgentTask>>(
     '/agent/tasks',
@@ -111,6 +115,7 @@ export async function updateAgentTask(
     title: string
     description: string
     status: string
+    newSession: boolean
   }>
 ): Promise<AgentTask> {
   const { data } = await apiClient.put<DataResponse<AgentTask>>(

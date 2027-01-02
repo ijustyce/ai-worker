@@ -9,6 +9,8 @@ export const taskSchema = z.object({
   // 任务描述：多行输入时为首行外的内容，单行输入时为空。
   description: z.string().default(''),
   status: z.string(),
+  // 是否在新会话中执行，默认为 false。
+  newSession: z.boolean().default(false),
   // worker 执行统计，仅在任务完成后有值；缺省为 0。
   cost: z.number().default(0),
   takes: z.number().default(0),

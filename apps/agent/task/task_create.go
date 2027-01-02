@@ -16,6 +16,7 @@ func createTask(c *gin.Context) {
 		Title       string `json:"title"`
 		Description string `json:"description"`
 		Status      string `json:"status"`
+		NewSession  bool   `json:"newSession"`
 	}
 	if err := c.ShouldBindJSON(&req); err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{"error": "invalid request body"})
@@ -59,6 +60,7 @@ func createTask(c *gin.Context) {
 		Title:       req.Title,
 		Description: req.Description,
 		Status:      req.Status,
+		NewSession:  req.NewSession,
 		Sort:        int(count),
 	}
 	if err := db.Create(&t).Error; err != nil {

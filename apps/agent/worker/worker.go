@@ -20,8 +20,6 @@ import (
 )
 
 const (
-	// systemProjectID 与 agent/project 包一致："系统-开启新会话" 项目的保留 ID。
-	systemProjectID = uint(1)
 	// pollInterval worker 轮询间隔。
 	pollInterval = 3 * time.Second
 	// idleTimeout 单个任务等待 OpenCode 会话完成的最长时间。
@@ -179,15 +177,12 @@ func executeTask(client *opencodeClient, t taskEntity) (taskStats, error) {
 		return stats, errors.New("directory is empty")
 	}
 
-	// 系统项目：每个任务使用新会话，先关闭旧会话避免上下文暴涨。
-	sessionID := clientSessionID()
-	if t.ProjectID == systemProjectID {
-		if sessionID != "" {
-			setClientSessionID("")
-			// client.deleteSession(sessionID)
-		}
-		return stats, nil
-	} else if sessionID == "" {
+	// 复用当前会话；尚无会话时创建一个新会话。
+	var sessionID string
+	if !t.NewSession {
+		sessionID = clientSessionID()
+	}
+	if sessionID == "" {
 		newID, err := client.createSession(t.Title, directory)
 		if err != nil {
 			return stats, err
@@ -270,6 +265,7 @@ type taskEntity struct {
 	ProjectID   uint   `gorm:"column:project_id"`
 	Title       string `gorm:"column:title"`
 	Description string `gorm:"column:description"`
+	NewSession  bool   `gorm:"column:new_session"`
 }
 
 func (taskEntity) TableName() string { return "agent_tasks" }

@@ -19,7 +19,7 @@ vi.mock('@/api/agent', async (importOriginal) => ({
   // 拆分逻辑保持真实实现，仅 mock 网络请求函数。
   ...(await importOriginal<typeof import('@/api/agent')>()),
   listAgentProjects: vi.fn(() =>
-    Promise.resolve([{ id: 1, name: '系统-开启新会话', path: 'system:new-session' }])
+    Promise.resolve([{ id: 1, name: 'demo-project', path: '/home/demo' }])
   ),
   createAgentProject: vi.fn(() => Promise.resolve({})),
   deleteAgentProject: vi.fn(() => Promise.resolve({})),
@@ -91,7 +91,7 @@ describe('TasksMutateDialog', () => {
     await expect.element(statusSelect).toHaveTextContent(/In progress/i)
   })
 
-  it('prefills the project select with the backend system project', async () => {
+  it('prefills the project select with the backend project', async () => {
     const { getByRole } = await render(
       <TasksMutateDialog open onOpenChange={vi.fn()} currentRow={MOCK_TASK} />,
       { wrapper }
@@ -100,7 +100,7 @@ describe('TasksMutateDialog', () => {
     const projectSelect = getByRole('combobox', { name: /Project/i })
     await expect
       .element(projectSelect)
-      .toHaveTextContent(/系统-开启新会话/)
+      .toHaveTextContent(/demo-project/)
   })
 
   it('shows validation messages when submitting an empty form', async () => {
@@ -155,6 +155,7 @@ describe('TasksMutateDialog', () => {
       description: '',
       status: 'in progress',
       projectId: 1,
+      newSession: false,
     })
 
     await vi.waitFor(() => {
@@ -184,6 +185,7 @@ describe('TasksMutateDialog', () => {
       description: '',
       status: MOCK_TASK.status,
       projectId: MOCK_TASK.projectId,
+      newSession: false,
     })
   })
 

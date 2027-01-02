@@ -42,13 +42,8 @@ func createProject(c *gin.Context) {
 		return
 	}
 	userID := system.CurrentUserID(c)
-	nextID, err := nextUserProjectID(db, userID, spaceID)
-	if err != nil {
-		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
-		return
-	}
+	// ID 由数据库自增生成，不再预留/手工计算。
 	p := Project{
-		ID:      nextID,
 		SpaceID: spaceID,
 		UserID:  userID,
 		Name:    req.Name,
