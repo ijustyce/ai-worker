@@ -44,6 +44,14 @@ func createTask(c *gin.Context) {
 		c.JSON(http.StatusServiceUnavailable, gin.H{"error": err.Error()})
 		return
 	}
+	// 新建任务排在列表末尾：以当前工作区下的任务数量作为排序值。
+	var count int64
+	if err := db.Model(&Task{}).
+		Where("user_id = ? AND space_id = ?", system.CurrentUserID(c), spaceID).
+		Count(&count).Error; err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		return
+	}
 	t := Task{
 		SpaceID:     spaceID,
 		UserID:      system.CurrentUserID(c),
@@ -51,6 +59,7 @@ func createTask(c *gin.Context) {
 		Title:       req.Title,
 		Description: req.Description,
 		Status:      req.Status,
+		Sort:        int(count),
 	}
 	if err := db.Create(&t).Error; err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})

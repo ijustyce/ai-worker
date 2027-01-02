@@ -267,4 +267,14 @@ func TestTaskCRUD(t *testing.T) {
 	if w.Code != http.StatusNotFound {
 		t.Fatalf("move missing: status = %d", w.Code)
 	}
+
+	// 新建的任务应排在列表末尾（即使已有任务的排序值从 0 开始）
+	w = doJSON(t, r, http.MethodPost, "/api/agent/tasks", map[string]any{"title": "newest"})
+	if w.Code != http.StatusCreated {
+		t.Fatalf("create newest: status = %d, body = %s", w.Code, w.Body.String())
+	}
+	newID := decodeData(t, w)["id"].(float64)
+	if got := listIDs(); got[len(got)-1] != newID {
+		t.Fatalf("new task should be appended: %v", got)
+	}
 }
