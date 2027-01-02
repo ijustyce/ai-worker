@@ -68,7 +68,7 @@ func newOpenCodeClient(addr string) *opencodeClient {
 
 // createSession 创建会话，返回会话 ID。directory 非空时作为工作目录。
 func (c *opencodeClient) createSession(title, directory string) (string, error) {
-	body := map[string]any{"title": title}
+	body := map[string]any{"title": "[XWZX-TASK] " + title}
 	if directory != "" {
 		body["location"] = map[string]string{"directory": directory}
 	}
