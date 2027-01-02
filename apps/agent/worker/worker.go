@@ -187,7 +187,7 @@ func executeTask(client *opencodeClient, t taskEntity) (taskStats, error) {
 	sessionID := clientSessionID()
 	if t.ProjectID == systemProjectID {
 		if sessionID != "" {
-			sessionID = ""
+			setClientSessionID("")
 			// client.deleteSession(sessionID)
 		}
 		return stats, nil

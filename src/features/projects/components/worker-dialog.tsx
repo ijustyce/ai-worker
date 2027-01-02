@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from '@/i18n'
 import { toast } from 'sonner'
@@ -22,15 +23,20 @@ export function WorkerDialog({ open, onOpenChange }: WorkerDialogProps) {
   const { t } = useTranslation('projects')
   const queryClient = useQueryClient()
 
-  // 弹窗打开时拉取一次 worker 状态；关闭后不再轮询。
+  // 每次打开弹窗时重新拉取一次 worker 状态，避免使用旧的缓存结果。
+  const [fetchKey, setFetchKey] = useState(0)
+  useEffect(() => {
+    if (open) setFetchKey((k) => k + 1)
+  }, [open])
   const { data, isLoading, error } = useQuery({
-    queryKey: ['worker-status'],
+    queryKey: ['worker-status', fetchKey],
     queryFn: getWorkerStatus,
     enabled: open,
   })
   const running = data?.running ?? false
 
   const handleStart = () => {
+    onOpenChange(false)
     startWorker()
       .then(() => {
         toast.success(t('worker.started'))
@@ -40,6 +46,7 @@ export function WorkerDialog({ open, onOpenChange }: WorkerDialogProps) {
   }
 
   const handleStop = () => {
+    onOpenChange(false)
     stopWorker(false)
       .then(() => {
         toast.success(t('worker.stopped'))

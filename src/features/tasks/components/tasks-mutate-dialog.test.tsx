@@ -145,12 +145,12 @@ describe('TasksMutateDialog', () => {
     await vi.waitFor(() => {
       expect(createTask).toHaveBeenCalledOnce()
     })
-    expect(createTask).toHaveBeenCalledWith({
-      title: 'New task title',
-      status: 'scheduled',
-      priority: 'high',
-      dueDate: expect.any(String),
-    })
+    const [payload] = vi.mocked(createTask).mock.calls[0]
+    expect(payload.title).toBe('New task title')
+    expect(payload.description).toBe('')
+    expect(payload.status).toBe('scheduled')
+    expect(payload.priority).toBe('high')
+    expect(typeof payload.dueDate).toBe('string')
 
     await vi.waitFor(() => {
       expect(onOpenChange).toHaveBeenCalledWith(false)
@@ -176,6 +176,7 @@ describe('TasksMutateDialog', () => {
     })
     expect(updateTask).toHaveBeenCalledWith(MOCK_TASK.id, {
       title: MOCK_TASK.title,
+      description: '',
       status: MOCK_TASK.status,
       priority: MOCK_TASK.priority,
       dueDate: expect.any(String),

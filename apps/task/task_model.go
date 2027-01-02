@@ -22,6 +22,7 @@ type Task struct {
 	SpaceID   uint       `json:"-" gorm:"not null;default:0;index"`
 	UserID    string     `json:"-" gorm:"type:varchar(100);not null;index"`
 	Title     string     `json:"title" gorm:"type:varchar(255);not null"`
+	Description string    `json:"description" gorm:"type:text"`
 	Status    string     `json:"status" gorm:"type:varchar(50);not null;default:'to schedule'"`
 	Priority  string     `json:"priority" gorm:"type:varchar(50);not null;default:'low'"`
 	DueDate   *time.Time `json:"dueDate"`

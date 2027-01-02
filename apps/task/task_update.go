@@ -18,10 +18,11 @@ func updateTask(c *gin.Context) {
 		return
 	}
 	var req struct {
-		Title    *string    `json:"title"`
-		Status   *string    `json:"status"`
-		Priority *string    `json:"priority"`
-		DueDate  *time.Time `json:"dueDate"`
+		Title       *string    `json:"title"`
+		Description *string    `json:"description"`
+		Status      *string    `json:"status"`
+		Priority    *string    `json:"priority"`
+		DueDate     *time.Time `json:"dueDate"`
 	}
 	if err := c.ShouldBindJSON(&req); err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{"error": "invalid request body"})
@@ -52,6 +53,9 @@ func updateTask(c *gin.Context) {
 	}
 	if req.Title != nil {
 		t.Title = strings.TrimSpace(*req.Title)
+	}
+	if req.Description != nil {
+		t.Description = *req.Description
 	}
 	if req.Status != nil {
 		t.Status = *req.Status

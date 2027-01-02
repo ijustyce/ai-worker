@@ -4,6 +4,7 @@ import { apiClient } from './client'
 export type TaskDTO = {
   id: number
   title: string
+  description?: string | null
   status: string
   priority: string
   dueDate?: string | null
@@ -14,6 +15,7 @@ export type TaskDTO = {
 /** 新建/更新任务的可提交字段。 */
 export type TaskInput = {
   title: string
+  description?: string
   status?: string
   priority?: string
   dueDate?: string

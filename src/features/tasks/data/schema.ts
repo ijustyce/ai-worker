@@ -4,6 +4,7 @@ import { z } from 'zod'
 export const taskSchema = z.object({
   id: z.number(),
   title: z.string(),
+  description: z.string().default(''),
   status: z.string(),
   priority: z.string(),
   dueDate: z

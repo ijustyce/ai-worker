@@ -4,7 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from '@/i18n'
 import { toast } from 'sonner'
-import { type TaskInput, createTask, updateTask } from '@/api/tasks'
+import { createTask, updateTask } from '@/api/tasks'
 import { getCurrentWorkspace } from '@/api/workspaces'
 import { Button } from '@/components/ui/button'
 import {
@@ -69,7 +69,10 @@ export function TasksMutateDialog({
     resolver: zodResolver(formSchema),
     defaultValues: currentRow
       ? {
-          title: currentRow.title,
+          // 回填：有描述时用 title + 换行 + 描述，仅 title 时保持单行。
+          title: currentRow.description
+            ? `${currentRow.title}\n${currentRow.description}`
+            : currentRow.title,
           status: currentRow.status,
           dueDate: currentRow.dueDate ?? undefined,
           priority: currentRow.priority,
@@ -86,7 +89,7 @@ export function TasksMutateDialog({
     queryClient.invalidateQueries({ queryKey: [...tasksQueryKey, 'list'] })
 
   const createMutation = useMutation({
-    mutationFn: (input: TaskInput) => createTask(input),
+    mutationFn: createTask,
     onSuccess: () => {
       onOpenChange(false)
       form.reset()

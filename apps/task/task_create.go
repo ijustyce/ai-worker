@@ -14,10 +14,11 @@ import (
 // status/priority 缺省时分别取 "to schedule"/"low"；dueDate 必填。
 func createTask(c *gin.Context) {
 	var req struct {
-		Title    string     `json:"title"`
-		Status   string     `json:"status"`
-		Priority string     `json:"priority"`
-		DueDate  *time.Time `json:"dueDate"`
+		Title       string     `json:"title"`
+		Description string     `json:"description"`
+		Status      string     `json:"status"`
+		Priority    string     `json:"priority"`
+		DueDate     *time.Time `json:"dueDate"`
 	}
 	if err := c.ShouldBindJSON(&req); err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{"error": "invalid request body"})
@@ -63,12 +64,13 @@ func createTask(c *gin.Context) {
 		return
 	}
 	t := Task{
-		SpaceID:  spaceID,
-		UserID:   system.CurrentUserID(c),
-		Title:    req.Title,
-		Status:   req.Status,
-		Priority: req.Priority,
-		DueDate:  req.DueDate,
+		SpaceID:     spaceID,
+		UserID:      system.CurrentUserID(c),
+		Title:        req.Title,
+		Description:  req.Description,
+		Status:       req.Status,
+		Priority:     req.Priority,
+		DueDate:      req.DueDate,
 	}
 	if err := db.Create(&t).Error; err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
